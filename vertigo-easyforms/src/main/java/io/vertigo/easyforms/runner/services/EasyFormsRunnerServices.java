@@ -329,10 +329,12 @@ public class EasyFormsRunnerServices implements Component {
 			return f;
 		});
 
-		// remove files not in new data
+		// remove files not in new data : only files of the form filestores are removed
 		oldFiles.removeAll(newFiles);
 		for (final FileInfoURI fileInfoURI : oldFiles) {
-			fileStoreManager.delete(fileInfoURI);
+			if (easyFormsRunnerManager.isStdFileInfo(fileInfoURI.getDefinition()) || easyFormsRunnerManager.isTmpFileInfo(fileInfoURI.getDefinition())) {
+				fileStoreManager.delete(fileInfoURI);
+			}
 		}
 	}
 

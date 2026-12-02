@@ -12,6 +12,18 @@
 	<packaging>jar</packaging>
 	<name>vertigo-easyforms</name>
 
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>io.vertigo</groupId>
+				<artifactId>vertigo-datastore</artifactId>
+				<version>${vertigo.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
 	<dependencies>
 		<dependency>
 			<groupId>io.vertigo</groupId>
@@ -22,6 +34,16 @@
 			<groupId>io.vertigo</groupId>
 			<artifactId>vertigo-ui</artifactId>
 			<version>${vertigo.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.mchange</groupId>
+			<artifactId>c3p0</artifactId>
+			<scope>test</scope>
 		</dependency>
 		<dependency>
 		    <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>

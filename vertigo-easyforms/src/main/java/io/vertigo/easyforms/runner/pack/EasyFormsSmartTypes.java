@@ -37,6 +37,7 @@ import io.vertigo.datamodel.smarttype.annotations.SmartTypeProperty;
 import io.vertigo.datastore.filestore.model.FileInfoURI;
 import io.vertigo.easyforms.runner.model.adapter.EasyFormsJsonAdapter;
 import io.vertigo.easyforms.runner.model.adapter.EasyFormsMapInputAdapter;
+import io.vertigo.easyforms.runner.model.adapter.EasyFormsUiJsonAdapter;
 import io.vertigo.easyforms.runner.model.template.EasyFormsData;
 import io.vertigo.easyforms.runner.model.template.EasyFormsDataRead;
 import io.vertigo.easyforms.runner.model.template.EasyFormsTemplate;
@@ -161,13 +162,13 @@ public enum EasyFormsSmartTypes {
 
 	@SmartTypeDefinition(EasyFormsData.class)
 	@Formatter(clazz = FormatterDefault.class)
-	@Adapter(clazz = EasyFormsJsonAdapter.class, targetBasicType = BasicType.String, type = "ui")
+	@Adapter(clazz = EasyFormsUiJsonAdapter.class, targetBasicType = BasicType.String, type = "ui")
 	@Adapter(clazz = EasyFormsJsonAdapter.class, targetBasicType = BasicType.String, type = "sql")
 	@SmartTypeProperty(property = "indexType", value = "text_fr")
 	EfFormData,
 
 	@SmartTypeDefinition(EasyFormsDataRead.class)
-	@Adapter(clazz = EasyFormsJsonAdapter.class, targetBasicType = BasicType.String, type = "ui")
+	@Adapter(clazz = EasyFormsUiJsonAdapter.class, targetBasicType = BasicType.String, type = "ui")
 	EfFormDataRead,
 
 	@SmartTypeDefinition(List.class)
