@@ -15,6 +15,7 @@ Running 4.5.1-SNAPSHOT - 2027-XX-XX
 * [EasyForms] Stricter checks of the files of a form answer
 * [EasyForms] Fix the designer : a new form and a form saved without section open (they failed) ; a section can't be added to a form without section, the designer says so
 * [EasyForms] README : the prerequisites of the integration
+* [EasyForms] UI tests (Playwright) on a demo of forms, run on demand (`EASYFORMS_UI_TEST_JDBC_URL`), with a `main` to start the demo by hand
 
 more to come :)
 

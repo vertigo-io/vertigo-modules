@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:vu="https://vertigo.io/thymeleaf/vertigo-ui"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{templates/demoLayout}">
+<head>
+	<title>Modèle de formulaire</title>
+</head>
+<body>
+	<h1 class="text-h5 q-mt-none" layout:fragment="page-title">Modèle de formulaire</h1>
+	<th:block layout:fragment="content">
+		<vu:form>
+			<vu:easy-forms-admin/>
+			<div class="row q-gutter-md q-mt-md">
+				<vu:button-submit icon="save" label="Enregistrer le modèle" action="@{/modele/_save}" color="primary"/>
+				<vu:button-link th:if="${!model.modeCreate}" icon="visibility" label="Aperçu"
+						url="@{/apercu/{efoId}(efoId=${model.efo.efoId})}"/>
+			</div>
+		</vu:form>
+	</th:block>
+</body>
+</html>

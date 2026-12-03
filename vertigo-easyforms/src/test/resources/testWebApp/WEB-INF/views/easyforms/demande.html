@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:vu="https://vertigo.io/thymeleaf/vertigo-ui"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{templates/demoLayout}">
+<head>
+	<title>Demande de subvention</title>
+</head>
+<body>
+	<h1 class="text-h5 q-mt-none" layout:fragment="page-title">Demande de subvention</h1>
+	<th:block layout:fragment="content">
+		<vu:form>
+			<!--/* as a project : the form in a block, its sections one level under the title of the block */-->
+			<vu:block title="Formulaire de demande">
+				<vu:easy-forms object="demande" field="formulaire" template="${model.modeleFormulaire}"/>
+			</vu:block>
+			<div class="row q-gutter-md q-mt-md">
+				<vu:button-submit th:if="${!model.modeReadOnly}" icon="save" label="Enregistrer" action="@{/demande/_save}" color="primary"/>
+				<vu:button-submit th:if="${!model.modeReadOnly}" icon="drafts" label="Enregistrer le brouillon" action="@{/demande/_saveDraft}" flat/>
+				<vu:button-link th:if="${model.modeReadOnly}" icon="edit" label="Compléter la demande" url="@{/demande/{demId}/edition(demId=${model.demande.demId})}"/>
+			</div>
+		</vu:form>
+	</th:block>
+</body>
+</html>
