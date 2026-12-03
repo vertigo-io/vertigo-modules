@@ -52,6 +52,21 @@ You need to add the `EasyFormsFeatures` feature in the YAML configuration.
 - `filestore.persist`: Specifies the name of the previously declared `filestore` in the configuration, used for permanently storing files associated with forms.
 - `filestore.tmp`: Similar to the previous one, but for temporarily storing files before saving the form.
 
+### Messages of the Constraints and Formatters
+
+The field types of EasyForms use constraints and formatters of `vertigo-basics`. Their messages are registered by the project, once, at startup (for example in a `ComponentInitializer`):
+
+```java
+localeManager.add("io.vertigo.basics.constraint.Constraint", io.vertigo.basics.constraint.Resources.values());
+localeManager.add("io.vertigo.basics.formatter.Formatter", io.vertigo.basics.formatter.Resources.values());
+```
+
+Without them, an input refused by one of these constraints shows the key of its message instead of the message.
+
+### PostgreSQL
+
+The forms and the answers are stored in `JSONB` columns : the JDBC URL holds `stringtype=unspecified`, so that PostgreSQL accepts the JSON sent as text (e.g., `jdbc:postgresql://host:5432/db?stringtype=unspecified`).
+
 ## Adding to the Project
 
 The module's data persistence in database is divided into two parts:
@@ -111,19 +126,18 @@ easyFormsDesignerController.initContext();
 
 #### In the HTML Page
 
-- Add the required JS file:
+- Add the required JS files : `vertigo-easyforms.js` relies on `vertigo-ui-extensions.js`, loaded before it:
 
 ```html
+<script th:src="@{/vertigo-ui/static/js/vertigo-ui-extensions.js}"></script>
 <script th:src="@{/vertigo-ui/static/easyforms/js/vertigo-easyforms.js}" th:data-context="@{/}"></script>
 ```
 
-- Add the following tag to display the form administration:
+- Add the following tag, inside a `<vu:form>`, to display the form administration:
 
 ```html
 <vu:easy-forms-admin />
 ```
-
-*Note:* It is recommended to add a version-related parameter at the end of the JS URL to invalidate the browser cache on updates, e.g., `...js?t=__${appBuildTime}__`.
 
 ### Integrating a Form into a Business Page
 
@@ -146,19 +160,22 @@ easyFormsRunnerController.initEditContext();
 
 #### In the HTML Page
 
-- Add the required JS file:
+- Add the required JS files : `vertigo-easyforms.js` relies on `vertigo-ui-extensions.js`, loaded before it:
 
 ```html
+<script th:src="@{/vertigo-ui/static/js/vertigo-ui-extensions.js}"></script>
 <script th:src="@{/vertigo-ui/static/easyforms/js/vertigo-easyforms.js}" th:data-context="@{/}"></script>
 ```
 
-- Add the following tag to display the dynamic form:
+- Add the following tag to display the dynamic form. It takes the mode of the page (edit or read) from the `<vu:form>` holding it, and the level of the headings of its sections from the `<vu:block>` holding it (one level under the title of the block):
 
 ```html
-<vu:easy-forms object="myObject" field="formResponse" template="${model.formModel}" />
+<vu:form>
+    <vu:block title="My form">
+        <vu:easy-forms object="myObject" field="formResponse" template="${model.formModel}" />
+    </vu:block>
+</vu:form>
 ```
-
-*Note:* It is recommended to add a version-related parameter at the end of the JS URL to invalidate the browser cache on updates, e.g., `...js?t=__${appBuildTime}__`.
 
 
 ## Advanced Features
