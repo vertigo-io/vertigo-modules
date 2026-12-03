@@ -24,7 +24,7 @@
 								           @click="efMoveSection(index, index+1)"/>
 		    				</q-item-section>
 			    			<q-item-section>
-			    				<div><b style="font-size: 1.2em;">{{section.label[vueData.efoLang]}}</b> ({{section.code}})</div>
+			    				<div><b style="font-size: 1.2em;">{{section.label?.[vueData.efoLang]}}</b><span v-if="section.code"> ({{section.code}})</span></div>
 			    				<div class="q-pl-md row q-gutter-sm">
 			    					<q-icon size="sm" color="grey" name="mdi-folder-question-outline"></q-icon>
 			    					<div class="self-center">

@@ -29,6 +29,7 @@ public enum Resources implements LocaleMessageKey {
 
 	EfDesignerReservedCode,
 	EfDesignerSectionCodeUnicity,
+	EfDesignerNoSectionInFormWithoutSection,
 	EfDesignerSectionConditionInvalid,
 	EfDesignerFieldCodeUnicity,
 
