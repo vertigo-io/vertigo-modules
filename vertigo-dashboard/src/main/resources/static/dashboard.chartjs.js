@@ -261,7 +261,7 @@ function getMinMax(datas, field) {
 
 
 
-/** Conversion de données servers List<Instant, Map<NomMetric, value>> en données Chartjs.*/
+/** Conversion de données serveur List<Instant, Map<NomMetric, value>> en données Chartjs.*/
 function toChartJsData(datas, metrics, dataLabels, timedSeries, xAxisMeasure) {
 	_endsWith = function(string, suffix) {
 	    return string.indexOf(suffix, string.length - suffix.length) !== -1;

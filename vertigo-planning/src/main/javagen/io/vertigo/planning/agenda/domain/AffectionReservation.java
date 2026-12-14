@@ -76,17 +76,17 @@ public final class AffectionReservation implements DataObject {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'creneau affecté'.
+	 * Récupère la valeur de la propriété 'créneau affecté'.
 	 * @return Long creId
 	 */
-	@Field(smartType = "STyPId", label = "creneau affecté")
+	@Field(smartType = "STyPId", label = "créneau affecté")
 	public Long getCreId() {
 		return creId;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'creneau affecté'.
+	 * Définit la valeur de la propriété 'créneau affecté'.
 	 * @param creId Long
 	 */
 	public void setCreId(final Long creId) {

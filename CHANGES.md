@@ -16,6 +16,7 @@ Running 4.5.1-SNAPSHOT - 2027-XX-XX
 * [EasyForms] Fix the designer : a new form and a form saved without section open (they failed) ; a section can't be added to a form without section, the designer says so
 * [EasyForms] README : the prerequisites of the integration
 * [EasyForms] UI tests (Playwright) on a demo of forms, run on demand (`EASYFORMS_UI_TEST_JDBC_URL`), with a `main` to start the demo by hand
+* [All] Fix typos in the messages and labels (French accents and agreements, English wording, French labels of EasyForms not translated), the last ISO-8859-1 bundles are in UTF-8, the Orchestra UI bundle rebuilt ; **[Social] the key `TEMPO_MAIL_ADRESS_MAIL_INVALID` of the mail messages is renamed `TEMPO_MAIL_ADDRESS_MAIL_INVALID`**
 
 more to come :)
 

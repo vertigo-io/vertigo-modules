@@ -96,7 +96,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		trhId,
 		/** Propriété 'Liste des creneaux disponibles'. */
 		creIds,
-		/** Propriété 'creneau affecté'. */
+		/** Propriété 'créneau affecté'. */
 		creId,
 		/** Propriété 'Id de la reservation'. */
 		recId,
@@ -139,7 +139,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		lastDate,
 		/** Propriété 'Si commence toujours par lundi'. */
 		mondayLock,
-		/** Propriété 'Nombre de jour affichés'. */
+		/** Propriété 'Nombre de jours affichés'. */
 		showDays	}
 
 	/**

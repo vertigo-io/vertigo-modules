@@ -87,7 +87,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		uiParameters,
 		/** Propriété 'UI configuration template'. */
 		paramTemplate,
-		/** Propriété 'Have configuration'. */
+		/** Propriété 'Has configuration'. */
 		hasTemplate	}
 
 	/**

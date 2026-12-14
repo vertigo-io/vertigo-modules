@@ -3,7 +3,7 @@ package io.vertigo.orchestra.domain.planification
 create DtDefinition DtOProcessPlanification {
 	storeName : "orchestra"
 	id prpId	{domain : DoOIdentifiant, label :"Id Planification", },
-	field expectedTime   	{domain : DoOTimestamp, label :"Date d'execution prévue", cardinality: "?",},
+	field expectedTime   	{domain : DoOTimestamp, label :"Date d'exécution prévue", cardinality: "?",},
 	field initialParams	{domain : DoOJsonText, label :"Paramètres initiaux sous forme de JSON ", cardinality: "?",},
   
 }

@@ -75,7 +75,7 @@ abstract class AbstractOpenOfficeConverterPlugin implements ConverterPlugin, Act
 		super();
 		Assertion.check()
 				.isNotBlank(unoHost)
-				.isTrue(convertTimeoutSeconds >= 1 && convertTimeoutSeconds <= 900, "Le timeout de conversion est exprimé en seconde et doit-être compris entre 1s et 15min (900s)");
+				.isTrue(convertTimeoutSeconds >= 1 && convertTimeoutSeconds <= 900, "Le timeout de conversion est exprimé en secondes et doit être compris entre 1s et 15min (900s)");
 		//-----
 		this.unoHost = unoHost;
 		this.unoPort = Integer.parseInt(unoPort);

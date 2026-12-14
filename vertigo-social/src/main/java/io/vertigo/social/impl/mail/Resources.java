@@ -28,7 +28,7 @@ public enum Resources implements LocaleMessageKey {
 	/**
 	 * L''adresse email {0} n''est pas correct.
 	 */
-	TEMPO_MAIL_ADRESS_MAIL_INVALID,
+	TEMPO_MAIL_ADDRESS_MAIL_INVALID,
 
 	/**
 	 * Le serveur mail {0}:{1} ne répond pas.

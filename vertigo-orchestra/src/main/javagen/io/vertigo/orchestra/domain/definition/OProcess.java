@@ -140,17 +140,17 @@ public final class OProcess implements Entity {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Expression récurrence du processus'.
+	 * Récupère la valeur de la propriété 'Expression de récurrence du processus'.
 	 * @return String cronExpression
 	 */
-	@Field(smartType = "STyOLibelle", label = "Expression récurrence du processus")
+	@Field(smartType = "STyOLibelle", label = "Expression de récurrence du processus")
 	public String getCronExpression() {
 		return cronExpression;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Expression récurrence du processus'.
+	 * Définit la valeur de la propriété 'Expression de récurrence du processus'.
 	 * @param cronExpression String
 	 */
 	public void setCronExpression(final String cronExpression) {
@@ -254,17 +254,17 @@ public final class OProcess implements Entity {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Meta-données du processus'.
+	 * Récupère la valeur de la propriété 'Métadonnées du processus'.
 	 * @return String metadatas
 	 */
-	@Field(smartType = "STyOMetadatas", label = "Meta-données du processus")
+	@Field(smartType = "STyOMetadatas", label = "Métadonnées du processus")
 	public String getMetadatas() {
 		return metadatas;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Meta-données du processus'.
+	 * Définit la valeur de la propriété 'Métadonnées du processus'.
 	 * @param metadatas String
 	 */
 	public void setMetadatas(final String metadatas) {

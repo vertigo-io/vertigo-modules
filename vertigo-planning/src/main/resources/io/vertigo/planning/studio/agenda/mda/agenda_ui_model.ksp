@@ -6,7 +6,7 @@ create DtDefinition DtAgendaDisplayRange {
     field firstDate {domain: DoPLocalDate label: "Date de début"}
     field lastDate {domain: DoPLocalDate label: "Date de fin (incluse)"}
     field mondayLock {domain: DoPBooleen label: "Si commence toujours par lundi"}
-    field showDays {domain: DoPNombre label: "Nombre de jour affichés"}
+    field showDays {domain: DoPNombre label: "Nombre de jours affichés"}
 }
 
 create DtDefinition DtAgendaDisplay {

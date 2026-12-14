@@ -136,7 +136,7 @@ public class MemoryProcessExecutorPlugin implements ProcessExecutorPlugin, Activ
 				resultWorkspace = activityEngine.execute(workspaceIn);
 				Assertion.check()
 						.isNotNull(resultWorkspace)
-						.isNotNull(resultWorkspace.getValue("status"), "Le status est obligatoire dans le résultat");
+						.isNotNull(resultWorkspace.getValue("status"), "Le statut est obligatoire dans le résultat");
 				// we call the posttreament
 				resultWorkspace = activityEngine.successfulPostTreatment(resultWorkspace);
 

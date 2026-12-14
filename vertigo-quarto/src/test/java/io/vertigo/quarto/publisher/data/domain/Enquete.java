@@ -27,7 +27,7 @@ public final class Enquete implements DataObject {
 	/** SerialVersionUID. */
 	private static final long serialVersionUID = 1L;
 
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "Terminée?")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "Terminée ?")
 	private Boolean enqueteTerminee;
 	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Code")
 	private String codeEnquete;
@@ -38,7 +38,7 @@ public final class Enquete implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Terminée?'.
+	 * Récupère la valeur de la propriété 'Terminée ?'.
 	 * @return Boolean enqueteTerminee
 	 */
 	public final Boolean getEnqueteTerminee() {
@@ -47,7 +47,7 @@ public final class Enquete implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Terminée?'.
+	 * Définit la valeur de la propriété 'Terminée ?'.
 	 * @param enqueteTerminee Boolean
 	 */
 	public final void setEnqueteTerminee(final Boolean enqueteTerminee) {

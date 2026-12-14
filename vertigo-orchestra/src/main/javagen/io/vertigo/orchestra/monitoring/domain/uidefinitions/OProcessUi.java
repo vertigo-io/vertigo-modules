@@ -99,17 +99,17 @@ public final class OProcessUi implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Expression récurrence du processus'.
+	 * Récupère la valeur de la propriété 'Expression de récurrence du processus'.
 	 * @return String cronExpression
 	 */
-	@Field(smartType = "STyOLibelle", label = "Expression récurrence du processus")
+	@Field(smartType = "STyOLibelle", label = "Expression de récurrence du processus")
 	public String getCronExpression() {
 		return cronExpression;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Expression récurrence du processus'.
+	 * Définit la valeur de la propriété 'Expression de récurrence du processus'.
 	 * @param cronExpression String
 	 */
 	public void setCronExpression(final String cronExpression) {

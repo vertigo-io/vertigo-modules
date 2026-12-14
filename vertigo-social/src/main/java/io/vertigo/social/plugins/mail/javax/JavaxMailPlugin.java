@@ -155,7 +155,7 @@ public final class JavaxMailPlugin implements MailPlugin {
 			message.setFrom(createInternetAddress(from));
 		} catch (final AddressException e) {
 			// on catch ici, pour pouvoir indiquer l'adresse qui pose pb
-			throw createMailException(Resources.TEMPO_MAIL_ADRESS_MAIL_INVALID, e, from);
+			throw createMailException(Resources.TEMPO_MAIL_ADDRESS_MAIL_INVALID, e, from);
 		}
 	}
 
@@ -169,7 +169,7 @@ public final class JavaxMailPlugin implements MailPlugin {
 			message.setReplyTo(replyToArray);
 		} catch (final AddressException e) {
 			// on catch ici, pour pouvoir indiquer l'adresse qui pose pb
-			throw createMailException(Resources.TEMPO_MAIL_ADRESS_MAIL_INVALID, e, replyTo);
+			throw createMailException(Resources.TEMPO_MAIL_ADDRESS_MAIL_INVALID, e, replyTo);
 		}
 	}
 
@@ -205,7 +205,7 @@ public final class JavaxMailPlugin implements MailPlugin {
 				}
 			} catch (final AddressException e) {
 				// on catch ici, pour pouvoir indiquer l'adresse qui pose pb
-				throw createMailException(Resources.TEMPO_MAIL_ADRESS_MAIL_INVALID, e, addressList.get(i));
+				throw createMailException(Resources.TEMPO_MAIL_ADDRESS_MAIL_INVALID, e, addressList.get(i));
 			}
 		}
 		message.setRecipients(type, addresses);

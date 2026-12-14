@@ -38,17 +38,17 @@ public final class PublisherMock implements DataObject {
 	private String nom;
 	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Prénom")
 	private String prenom;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Adresse (multi ligne)")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Adresse (multiligne)")
 	private String address;
 	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Commentaire (multi paragraphe)")
 	private String commentaire;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "booleen 1")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "booléen 1")
 	private Boolean boolean1;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "booleen 2")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "booléen 2")
 	private Boolean boolean2;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "booleen 3")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyBoolean", label = "booléen 3")
 	private Boolean boolean3;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Test champs inutilisé")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Test de champ inutilisé")
 	private String testDummy;
 	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyLong", label = "Test long")
 	private Long testLong;
@@ -117,7 +117,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Adresse (multi ligne)'.
+	 * Récupère la valeur de la propriété 'Adresse (multiligne)'.
 	 * @return String address
 	 */
 	public final String getAddress() {
@@ -126,7 +126,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Adresse (multi ligne)'.
+	 * Définit la valeur de la propriété 'Adresse (multiligne)'.
 	 * @param address String
 	 */
 	public final void setAddress(final String address) {
@@ -153,7 +153,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'booleen 1'.
+	 * Récupère la valeur de la propriété 'booléen 1'.
 	 * @return Boolean boolean1
 	 */
 	public final Boolean getBoolean1() {
@@ -162,7 +162,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'booleen 1'.
+	 * Définit la valeur de la propriété 'booléen 1'.
 	 * @param boolean1 Boolean
 	 */
 	public final void setBoolean1(final Boolean boolean1) {
@@ -171,7 +171,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'booleen 2'.
+	 * Récupère la valeur de la propriété 'booléen 2'.
 	 * @return Boolean boolean2
 	 */
 	public final Boolean getBoolean2() {
@@ -180,7 +180,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'booleen 2'.
+	 * Définit la valeur de la propriété 'booléen 2'.
 	 * @param boolean2 Boolean
 	 */
 	public final void setBoolean2(final Boolean boolean2) {
@@ -189,7 +189,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'booleen 3'.
+	 * Récupère la valeur de la propriété 'booléen 3'.
 	 * @return Boolean boolean3
 	 */
 	public final Boolean getBoolean3() {
@@ -198,7 +198,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'booleen 3'.
+	 * Définit la valeur de la propriété 'booléen 3'.
 	 * @param boolean3 Boolean
 	 */
 	public final void setBoolean3(final Boolean boolean3) {
@@ -207,7 +207,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Test champs inutilisé'.
+	 * Récupère la valeur de la propriété 'Test de champ inutilisé'.
 	 * @return String testDummy
 	 */
 	public final String getTestDummy() {
@@ -216,7 +216,7 @@ public final class PublisherMock implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Test champs inutilisé'.
+	 * Définit la valeur de la propriété 'Test de champ inutilisé'.
 	 * @param testDummy String
 	 */
 	public final void setTestDummy(final String testDummy) {

@@ -60,17 +60,17 @@ public final class OActivityWorkspace implements Entity {
 	
 	/**
 	 * Champ : ID.
-	 * Récupère la valeur de la propriété 'Id de l'execution d'un processus'.
+	 * Récupère la valeur de la propriété 'Id de l'exécution d'un processus'.
 	 * @return Long acwId <b>Obligatoire</b>
 	 */
-	@Field(smartType = "STyOIdentifiant", type = "ID", cardinality = io.vertigo.core.lang.Cardinality.ONE, label = "Id de l'execution d'un processus")
+	@Field(smartType = "STyOIdentifiant", type = "ID", cardinality = io.vertigo.core.lang.Cardinality.ONE, label = "Id de l'exécution d'un processus")
 	public Long getAcwId() {
 		return acwId;
 	}
 
 	/**
 	 * Champ : ID.
-	 * Définit la valeur de la propriété 'Id de l'execution d'un processus'.
+	 * Définit la valeur de la propriété 'Id de l'exécution d'un processus'.
 	 * @param acwId Long <b>Obligatoire</b>
 	 */
 	public void setAcwId(final Long acwId) {

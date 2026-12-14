@@ -31,7 +31,7 @@ public final class Enqueteur implements DataObject {
 
 	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Nom")
 	private String nom;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Prenom")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Prénom")
 	private String prenom;
 
 	/**
@@ -54,7 +54,7 @@ public final class Enqueteur implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Prenom'.
+	 * Récupère la valeur de la propriété 'Prénom'.
 	 * @return String prenom
 	 */
 	public final String getPrenom() {
@@ -63,7 +63,7 @@ public final class Enqueteur implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Prenom'.
+	 * Définit la valeur de la propriété 'Prénom'.
 	 * @param prenom String
 	 */
 	public final void setPrenom(final String prenom) {
