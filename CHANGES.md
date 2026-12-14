@@ -8,9 +8,9 @@ Running 5.0.0
 more to come :)
 
 
-Running 4.5.1-SNAPSHOT - 2027-XX-XX
+Running 4.6.0-SNAPSHOT - 2027-XX-XX
 ----------------------
-[Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-450-to-451)
+[Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-450-to-460)
 
 * [EasyForms] Stricter checks of the files of a form answer
 * [EasyForms] Fix the designer : a new form and a form saved without section open (they failed) ; a section can't be added to a form without section, the designer says so
