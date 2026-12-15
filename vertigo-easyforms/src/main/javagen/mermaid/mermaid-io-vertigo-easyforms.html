@@ -221,7 +221,7 @@
 	</head>
 	<body>
 		<script type="module">
-		  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+		  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
 		  mermaid.initialize({startOnLoad:false, flowchart:{useMaxWidth:false}});
 		  window.mermaid = mermaid;
 		</script>
@@ -262,6 +262,7 @@ class EasyForm:::entity {
 				var svg = div.select("svg");
 				svg.attr('width', "100%");
 				svg.attr('height',  "100%");
+				svg.style('max-width', null); // the diagram fills the panel (mermaid 11 limits the width of a class diagram to its size)
 				
 				var viewBoxVal = svg.node().viewBox.baseVal;
 				var initW = viewBoxVal.width;

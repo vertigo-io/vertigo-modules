@@ -24,6 +24,7 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
   - playwright 1.65.1 -> 1.65.2 (tests)
   - orchestra-ui : vue 3.5.46 -> 3.5.47, axios 1.21.1 -> 1.22.0, quasar 2.35.6 -> 2.36.0 (build only, the UI uses the Quasar of vertigo-ui), vite 8.3.8 -> 8.4.3
   - dashboard (libraries loaded by its pages from public CDNs) : jQuery 3.2.1 -> 3.8.0, Bootstrap 4.0.0-beta -> 4.6.2, popper.js 1.11.0 -> 1.16.1, DataTables 1.10.16 -> 1.13.11, Chart.js 2.7.0 -> 2.9.4, d3-color 1.0.3 -> 1.4.1, d3-interpolate 1.1.5 -> 1.4.0
+  - generated mermaid pages (easyforms, planning) : mermaid 10 -> 11.17.2
 
 more to come :)
 
