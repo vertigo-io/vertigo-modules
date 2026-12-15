@@ -17,15 +17,22 @@
  */
 package io.vertigo.quarto.exporter;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 import javax.inject.Inject;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.github.miachm.sods.Sheet;
+import com.github.miachm.sods.SpreadSheet;
 
 import io.vertigo.commons.CommonsFeatures;
 import io.vertigo.core.locale.LocaleMessageText;
@@ -311,6 +318,42 @@ public final class ExportManagerTest {
 
 		final var result = exportManager.createExportFile(export);
 		nop(result);
+	}
+
+	/**
+	 * Test the dates of an ODS export : a LocalDate is a date cell, an Instant is a date-time cell in UTC.
+	 */
+	@Test
+	public void testExportHandlerODSDates() throws IOException {
+		final var france = new Country()
+				.setId(1L)
+				.setName("France")
+				.setLocalDate(LocalDate.of(2018, 10, 15))
+				.setInstant(Instant.parse("2026-12-15T10:30:00Z"));
+		final var japan = new Country()
+				.setId(4L)
+				.setName("japan")
+				.setLocalDate(LocalDate.of(2015, 7, 2))
+				.setInstant(Instant.parse("2026-01-05T08:05:45.123Z"));
+		final var dtc = new DtList<>(Country.class);
+		dtc.add(france);
+		dtc.add(japan);
+
+		final var export = new ExportBuilder(ExportFormat.ODS, OUTPUT_PATH + "testDates.ods")
+				.beginSheet(dtc, "countries")
+				.addField(CountryFields.localDate)
+				.addField(CountryFields.instant)
+				.endSheet()
+				.build();
+		final var result = exportManager.createExportFile(export);
+
+		try (final InputStream inputStream = result.createInputStream()) {
+			final Sheet sheet = new SpreadSheet(inputStream).getSheet(0);
+			Assertions.assertEquals(LocalDate.of(2018, 10, 15), sheet.getRange(1, 0).getValue());
+			Assertions.assertEquals(LocalDateTime.of(2026, 12, 15, 10, 30, 0), sheet.getRange(1, 1).getValue());
+			Assertions.assertEquals(LocalDate.of(2015, 7, 2), sheet.getRange(2, 0).getValue());
+			Assertions.assertEquals(LocalDateTime.of(2026, 1, 5, 8, 5, 45, 123_000_000), sheet.getRange(2, 1).getValue());
+		}
 	}
 
 	private static DtList<Continent> buildContinents() {
