@@ -17,6 +17,11 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
 * [EasyForms] README : the prerequisites of the integration
 * [EasyForms] UI tests (Playwright) on a demo of forms, run on demand (`EASYFORMS_UI_TEST_JDBC_URL`), with a `main` to start the demo by hand
 * [All] Fix typos in the messages and labels (French accents and agreements, English wording, French labels of EasyForms not translated), the last ISO-8859-1 bundles are in UTF-8, the Orchestra UI bundle rebuilt ; **[Social] the key `TEMPO_MAIL_ADRESS_MAIL_INVALID` of the mail messages is renamed `TEMPO_MAIL_ADDRESS_MAIL_INVALID`**
+* [Quarto] ODS export : the day of a `LocalDate` cell is displayed on two digits (`2015-07-02`, was `2015-07-2`), from SODS 1.10.3 ; the values written are unchanged
+* Update libs
+  - SODS 1.10.1 -> 1.10.3
+  - playwright 1.65.1 -> 1.65.2 (tests)
+  - orchestra-ui : vue 3.5.46 -> 3.5.47, axios 1.21.1 -> 1.22.0, quasar 2.35.6 -> 2.36.0 (build only, the UI uses the Quasar of vertigo-ui), vite 8.3.8 -> 8.4.3
 
 more to come :)
 
