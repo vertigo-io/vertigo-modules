@@ -225,7 +225,7 @@
 		  mermaid.initialize({startOnLoad:false, flowchart:{useMaxWidth:false}});
 		  window.mermaid = mermaid;
 		</script>
-		<script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+		<script src="https://cdn.jsdelivr.net/npm/vue@3.5.47/dist/vue.global.prod.js"></script>
 		<div id="app">
 			<div class="main-content row">
 				<section class="columns fullheigth">
@@ -291,10 +291,11 @@ class EasyForm:::entity {
 			}
 		</script> 
 		<script>
-			var app = new Vue({
-			  el: '#app',
-			  data: {
-			    activePanel: ''
+			var app = Vue.createApp({
+			  data() {
+			    return {
+			      activePanel: ''
+			    };
 			  },
 			  methods : {
 			  	changeActivePanel : function(panelName) {
@@ -307,7 +308,7 @@ class EasyForm:::entity {
 					});
 			  	}
 			  }
-			})
+			}).mount('#app');
 		</script>
 		
 		
