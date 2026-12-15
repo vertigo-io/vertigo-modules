@@ -3,22 +3,22 @@
 	<head>
 		<meta charset="utf-8">
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css">
-		<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
-		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+		<script src="https://code.jquery.com/jquery-3.8.0.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
 		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 		<link rel="stylesheet" href="${contextName}/dashboard/static/dashboard.css">
 		
-		<script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js" ></script>
+		<script src="https://cdn.datatables.net/1.13.11/js/jquery.dataTables.min.js" ></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js" ></script>
-		<script src="https://cdn.datatables.net/1.10.16/js/dataTables.bootstrap4.min.js" ></script>
-		<link rel="stylesheet" href="https://cdn.datatables.net/1.10.16/css/dataTables.bootstrap4.min.css">
+		<script src="https://cdn.datatables.net/1.13.11/js/dataTables.bootstrap4.min.js" ></script>
+		<link rel="stylesheet" href="https://cdn.datatables.net/1.13.11/css/dataTables.bootstrap4.min.css">
 		
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.0/Chart.bundle.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.bundle.min.js"></script>
 		
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3-color/1.0.3/d3-color.min.js" ></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3-interpolate/1.1.5/d3-interpolate.min.js" ></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3-color/1.4.1/d3-color.min.js" ></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3-interpolate/1.4.0/d3-interpolate.min.js" ></script>
 		
 		<script src="${contextName}/dashboard/static/dashboard.js"></script>
 		<script src="${contextName}/dashboard/static/dashboard.chartjs.js"></script>
@@ -92,7 +92,8 @@
 		$(function () {
 		  $('[data-toggle="popover"]').popover(
 		 	 {
-			  trigger: 'hover'
+			  trigger: 'hover',
+			  boundary: 'window'
 			})
 		})
 		
