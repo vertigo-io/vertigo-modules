@@ -1,11 +1,11 @@
 // \0rolldown/runtime.js
 var e = Object.defineProperty, t = (t, n) => {
-	let r = {};
+	let r = Object.setPrototypeOf({}, null);
 	for (var i in t) e(r, i, {
 		get: t[i],
 		enumerable: !0
 	});
-	return n || e(r, Symbol.toStringTag, { value: "Module" }), r;
+	return n & 1 || e(r, Symbol.toStringTag, { value: "Module" }), n & 2 ? r : Object.preventExtensions(r);
 };
 // node_modules/vue-router/dist/devtools-C3Hva4Qk.mjs
 window.Vue.getCurrentInstance, window.Vue.inject, window.Vue.onActivated, window.Vue.onDeactivated, window.Vue.onUnmounted, window.Vue.watch;
@@ -1144,8 +1144,7 @@ function tn(e) {
 }
 var nn = Zt("ArrayBuffer");
 function rn(e) {
-	let t;
-	return t = typeof ArrayBuffer < "u" && ArrayBuffer.isView ? ArrayBuffer.isView(e) : e && e.buffer && nn(e.buffer), t;
+	return typeof ArrayBuffer < "u" && ArrayBuffer.isView ? ArrayBuffer.isView(e) : e && e.buffer && nn(e.buffer);
 }
 var an = Qt("string"), F = Qt("function"), on = Qt("number"), sn = (e) => typeof e == "object" && !!e, cn = (e) => e === !0 || e === !1, ln = (e) => {
 	if (!sn(e)) return !1;
@@ -1256,7 +1255,7 @@ var Pn = (e, t, n, { allOwnKeys: r } = {}) => (kn(t, (t, r) => {
 	if (!e) return null;
 	if ($t(e)) return e;
 	let t = e.length;
-	if (!Number.isSafeInteger(t) || t < 0 || t > 4294967295) return null;
+	if (!Number.isSafeInteger(t) || t < 0 || t > 0xffffffff) return null;
 	let n = /* @__PURE__ */ new Set(), r = /* @__PURE__ */ new Set(), i = e;
 	for (; i != null && n.size < t;) {
 		if (r.has(i)) return null;
@@ -1297,8 +1296,7 @@ var Pn = (e, t, n, { allOwnKeys: r } = {}) => (kn(t, (t, r) => {
 			"caller",
 			"callee"
 		].includes(n)) return !1;
-		let r = e[n];
-		F(r) && (t.enumerable = !1, "writable" in t ? t.writable = !1 : t.set ||= () => {
+		F(e[n]) && (t.enumerable = !1, "writable" in t ? t.writable = !1 : t.set ||= () => {
 			throw Error("Can not rewrite read-only method '" + n + "'");
 		});
 	});
@@ -1567,7 +1565,7 @@ var L = class {
 		return this;
 	}
 	get(e, t) {
-		if (e = hr(e), e) {
+		if (e = hr(e)) {
 			let n = I.findKey(this, e);
 			if (n) {
 				let e = this[n];
@@ -1580,7 +1578,7 @@ var L = class {
 		}
 	}
 	has(e, t) {
-		if (e = hr(e), e) {
+		if (e = hr(e)) {
 			let n = I.findKey(this, e);
 			return !(!n || this[n] === void 0 || t && !Tr(this, this[n], n, t));
 		}
@@ -1589,7 +1587,7 @@ var L = class {
 	delete(e, t) {
 		let n = this, r = !1;
 		function i(e) {
-			if (e = hr(e), e) {
+			if (e = hr(e)) {
 				let i = I.findKey(n, e);
 				i && (!t || Tr(n, n[i], i, t)) && (delete n[i], r = !0);
 			}
@@ -1660,6 +1658,7 @@ var L = class {
 L.accessor([
 	"Content-Type",
 	"Content-Length",
+	"Content-Encoding",
 	"Accept",
 	"Accept-Encoding",
 	"User-Agent",
@@ -1820,7 +1819,7 @@ function Hr(e, t, n) {
 		if (e > l) throw new R("Object is too deeply nested (" + e + " levels). Max depth: " + l, R.ERR_FORM_DATA_DEPTH_EXCEEDED);
 	}
 	function m(e, t) {
-		if (l === Infinity) return JSON.stringify(e);
+		if (l === 1e400) return JSON.stringify(e);
 		let n = [];
 		return JSON.stringify(e, function(e, r) {
 			if (!I.isObject(r)) return r;
@@ -1889,7 +1888,7 @@ function qr(e, t, n) {
 	if (!t) return e;
 	e ||= "";
 	let r = I.isFunction(n) ? { serialize: n } : n, i = I.getSafeProp(r, "encode") || Kr, a = I.getSafeProp(r, "serialize"), o;
-	if (o = a ? a(t, r) : I.isURLSearchParams(t) ? t.toString() : new Wr(t, r).toString(i), o) {
+	if (o = a ? a(t, r) : I.isURLSearchParams(t) ? t.toString() : new Wr(t, r).toString(i)) {
 		let t = e.indexOf("#");
 		t !== -1 && (e = e.slice(0, t)), e += (e.indexOf("?") === -1 ? "?" : "&") + o;
 	}
@@ -1926,8 +1925,8 @@ var $r = class {
 		let r = {
 			fulfilled: e,
 			rejected: t,
-			synchronous: n ? n.synchronous : !1,
-			runWhen: n ? n.runWhen : null
+			synchronous: n && I.hasOwnInPrototypeChain(n, "synchronous") ? n.synchronous : !1,
+			runWhen: n && I.hasOwnInPrototypeChain(n, "runWhen") ? n.runWhen : null
 		}, i = this[Jr];
 		this.handlers ??= [], Qr(this, i);
 		let a = i.nextId++;
@@ -2278,7 +2277,7 @@ function Ii(e, t) {
 	if (!t) return e;
 	let n = e.length;
 	for (; n > 0 && e.charCodeAt(n - 1) === 47;) n--;
-	return e.slice(0, n) + "/" + t.replace(/^\/+/, "");
+	return n === 0 ? "/" + t.replace(/^[/\\\t\n\r]+/, "") : e.slice(0, n) + "/" + t.replace(/^\/+/, "");
 }
 // node_modules/axios/lib/core/buildFullPath.js
 var Li = /^https?:(?!\/\/)/i;
@@ -2568,7 +2567,7 @@ var oa = typeof XMLHttpRequest < "u" && function(e) {
 			if (r !== void 0) {
 				let e = () => {
 					let n = r - t();
-					n > 0 ? f = setTimeout(e, Math.min(n, 2147483647)) : o();
+					n > 0 ? f = setTimeout(e, Math.min(n, 0x7fffffff)) : o();
 				};
 				e();
 			}
@@ -2649,7 +2648,7 @@ var oa = typeof XMLHttpRequest < "u" && function(e) {
 				let o = r.byteLength;
 				n && n(a += o), e.enqueue(new Uint8Array(r));
 			} catch (e) {
-				throw s(e), e;
+				throw i.return().catch(() => {}), s(e), e;
 			}
 		},
 		cancel(e) {
@@ -2752,7 +2751,7 @@ function Oa(e) {
 	return Da(t === -1 ? e : e.slice(0, t), Ea, /; *base64[\t\n\f\r ]*$/i);
 }
 // node_modules/axios/lib/env/data.js
-var ka = "1.21.1", Aa = 65536, ja = {
+var ka = "1.22.0", Aa = 65536, ja = {
 	cache: "default",
 	redirect: "follow",
 	referrer: "about:client",
@@ -2776,9 +2775,21 @@ var ka = "1.21.1", Aa = 65536, ja = {
 		return !1;
 	}
 }, Ia = (e) => {
+	try {
+		if (e !== null && (typeof e == "object" || typeof e == "function")) {
+			let t = e.then;
+			Ma(t) && t.call(e, void 0, I.noop);
+		}
+	} catch {}
+}, La = (e) => {
+	if (e != null) try {
+		let t = e.cancel;
+		Ma(t) && Ia(t.call(e));
+	} catch {}
+}, Ra = (e) => {
 	let t = e.indexOf("://"), n = e;
 	return t !== -1 && (n = n.slice(t + 3)), n.includes("@") || n.includes(":");
-}, La = (e) => {
+}, za = (e) => {
 	let t = I.global !== void 0 && I.global !== null ? I.global : globalThis, { ReadableStream: n, TextEncoder: r } = t;
 	e = I.merge.call({ skipUndefined: !0 }, {
 		Request: t.Request,
@@ -2795,8 +2806,15 @@ var ka = "1.21.1", Aa = 65536, ja = {
 				return e = !0, "half";
 			}
 		}), r = t.headers.has("Content-Type");
-		return t.body != null && t.body.cancel(), e && !r;
-	}), m = u && d && Fa(() => I.isReadableStream(new o("").body)), h = Object.assign(Object.create(null), ja);
+		return t.body != null && Ia(t.body.cancel()), e && !r;
+	}), m = u && d && Fa(() => {
+		let e = new o("").body;
+		try {
+			return I.isReadableStream(e);
+		} finally {
+			La(e);
+		}
+	}), h = Object.assign(Object.create(null), ja);
 	l && !Fa(() => new a(z.origin, h)) && (delete h.cache, Fa(() => new a(z.origin, h)) || (h.cache = ja.cache));
 	let g = { stream: m && ((e) => e.body) };
 	c && [
@@ -2831,7 +2849,7 @@ var ka = "1.21.1", Aa = 65536, ja = {
 				password: I.getSafeProp(u, "password") || ""
 			});
 			let f;
-			if (Ia(t) && (f = new URL(t, z.origin), !i && (f.username || f.password) && (i = {
+			if (Ra(t) && (f = new URL(t, z.origin), !i && (f.username || f.password) && (i = {
 				username: Pa(f.username),
 				password: Pa(f.password)
 			}), (f.username || f.password) && (f.username = "", f.password = "", t = f.href)), i && (S.delete("authorization"), S.set("Authorization", "Basic " + btoa(Na((i.username || "") + ":" + (i.password || ""))))), ae && f && f.protocol === "data:" && Oa(f.href) > C) throw new R("maxContentLength size of " + C + " exceeded", R.ERR_BAD_RESPONSE, e, w);
@@ -2840,7 +2858,7 @@ var ka = "1.21.1", Aa = 65536, ja = {
 				let e = L.parseParameters(y);
 				I.hasOwnProp(e, "boundary") && (pe = e.boundary);
 			}
-			if (I.isSpecCompliantForm(c) && n !== "get" && n !== "head" && (oe || b && p || pe !== void 0) && (c = va(c, s, oe ? re : Infinity, fe, pe), S.setContentType(pe === void 0 ? c.type : y), ue = c.size), oe && n !== "get" && n !== "head") {
+			if (I.isSpecCompliantForm(c) && n !== "get" && n !== "head" && (oe || b && p || pe !== void 0) && (c = va(c, s, oe ? re : 1e400, fe, pe), S.setContentType(pe === void 0 ? c.type : y), ue = c.size), oe && n !== "get" && n !== "head") {
 				let e = await _(c);
 				if (typeof e == "number" && isFinite(e) && (ue = e, e > re)) throw fe();
 			}
@@ -2948,7 +2966,10 @@ var ka = "1.21.1", Aa = 65536, ja = {
 			throw R.from(t, t && t.code, e, w, t && t.response);
 		}
 	};
-}, Ra = /* @__PURE__ */ new Map(), za = (e) => {
+}, Ba = /* @__PURE__ */ new Map(), Va = /* @__PURE__ */ new WeakSet(), Ha = (e) => {
+	let t = za(e);
+	return t && Va.add(t), t;
+}, Ua = (e) => Va.has(e), Wa = (e) => {
 	let t = Object.create(null), n = e && I.hasOwnProp(e, "env") && e.env;
 	[
 		"fetch",
@@ -2963,18 +2984,18 @@ var ka = "1.21.1", Aa = 65536, ja = {
 		a,
 		r,
 		o
-	], c = s.length, l, u, d = Ra;
-	for (; c--;) l = s[c], u = d.get(l), u === void 0 && d.set(l, u = c ? /* @__PURE__ */ new Map() : La(t)), d = u;
+	], c = s.length, l, u, d = Ba;
+	for (; c--;) l = s[c], u = d.get(l), u === void 0 && d.set(l, u = c ? /* @__PURE__ */ new Map() : Ha(t)), d = u;
 	return u;
 };
-za();
+Wa();
 // node_modules/axios/lib/adapters/adapters.js
-var Ba = {
+var Ga = {
 	http: null,
 	xhr: oa,
-	fetch: { get: za }
+	fetch: { get: Wa }
 };
-I.forEach(Ba, (e, t) => {
+I.forEach(Ga, (e, t) => {
 	if (e) {
 		try {
 			Object.defineProperty(e, "name", {
@@ -2988,47 +3009,60 @@ I.forEach(Ba, (e, t) => {
 		});
 	}
 });
-var Va = (e) => `- ${e}`, Ha = (e) => I.isFunction(e) || e === null || e === !1;
-function Ua(e, t) {
+var Ka = (e) => `- ${e}`, qa = (e) => I.isFunction(e) || e === null || e === !1;
+function Ja(e, t) {
 	e = I.isArray(e) ? e : [e];
 	let { length: n } = e, r, i, a = {};
 	for (let o = 0; o < n; o++) {
 		r = e[o];
 		let n;
-		if (i = r, !Ha(r) && (i = Ba[(n = String(r)).toLowerCase()], i === void 0)) throw new R(`Unknown adapter '${n}'`);
+		if (i = r, !qa(r) && (i = Ga[(n = String(r)).toLowerCase()], i === void 0)) throw new R(`Unknown adapter '${n}'`);
 		if (i && (I.isFunction(i) || (i = i.get(t)))) break;
 		a[n || "#" + o] = i;
 	}
 	if (!i) {
 		let e = Object.entries(a).map(([e, t]) => `adapter ${e} ` + (t === !1 ? "is not supported by the environment" : "is not available in the build"));
-		throw new R("There is no suitable adapter to dispatch the request " + (n ? e.length > 1 ? "since :\n" + e.map(Va).join("\n") : " " + Va(e[0]) : "as no adapter specified"), R.ERR_NOT_SUPPORT);
+		throw new R("There is no suitable adapter to dispatch the request " + (n ? e.length > 1 ? "since :\n" + e.map(Ka).join("\n") : " " + Ka(e[0]) : "as no adapter specified"), R.ERR_NOT_SUPPORT);
 	}
 	return i;
 }
-var Wa = {
-	getAdapter: Ua,
-	adapters: Ba
+function Ya(e) {
+	return !!e && (e === Ga.xhr || e === Ga.http || Ua(e));
+}
+var Xa = {
+	getAdapter: Ja,
+	isBuiltinAdapter: Ya,
+	adapters: Ga
 };
+// node_modules/axios/lib/core/assertValidRequestUrl.js
+function Za(e, t) {
+	let n = I.getSafeProp(e, "url");
+	if (n != null || I.getSafeProp(e, "baseURL")) return;
+	let r = t(), i = Xa.adapters.http;
+	if (!(i && r === i && I.getSafeProp(e, "socketPath")) && Xa.isBuiltinAdapter(r)) throw new R(`Invalid URL: url cannot be ${n === null ? "null" : "undefined"} when baseURL is not set`, R.ERR_INVALID_URL, e);
+}
 // node_modules/axios/lib/core/dispatchRequest.js
-function Ga(e) {
+function Qa(e) {
 	if (e.cancelToken && e.cancelToken.throwIfRequested(), e.signal && e.signal.aborted) throw new Si(null, e);
 }
-function Ka() {
+function $a() {
 	return typeof performance < "u" && I.isFunction(performance.now) ? () => performance.now() : Date.now;
 }
-function qa(e, t) {
+function eo(e, t) {
 	return Math.max(0, Math.round(e() - t));
 }
-function Ja(e) {
+function to(e) {
 	let t = I.toSafeFlatObject(e);
-	Ga(t), t.headers = L.from(I.getSafeProp(t, "headers")), t.data = bi.call(t, t.transformRequest), [
+	Qa(t), t.headers = L.from(I.getSafeProp(t, "headers")), t.data = bi.call(t, t.transformRequest), [
 		"post",
 		"put",
 		"patch"
 	].indexOf(t.method) !== -1 && t.headers.setContentType("application/x-www-form-urlencoded", !1);
-	let n = Wa.getAdapter(t.adapter || yi.adapter, t), r = Ka(), i = r();
+	let n = Xa.getAdapter(t.adapter || yi.adapter, t);
+	Za(t, () => n);
+	let r = $a(), i = r();
 	return n(t).then(function(e) {
-		Ga(t), e.duration = qa(r, i), t.response = e;
+		Qa(t), e.duration = eo(r, i), t.response = e;
 		try {
 			e.data = bi.call(t, t.transformResponse, e);
 		} finally {
@@ -3036,8 +3070,8 @@ function Ja(e) {
 		}
 		return e.headers = L.from(e.headers), e;
 	}, function(e) {
-		if (!xi(e) && (Ga(t), e && e.response)) {
-			e.response.duration = qa(r, i), t.response = e.response;
+		if (!xi(e) && (Qa(t), e && e.response)) {
+			e.response.duration = eo(r, i), t.response = e.response;
 			try {
 				e.response.data = bi.call(t, t.transformResponse, e.response);
 			} finally {
@@ -3049,7 +3083,7 @@ function Ja(e) {
 	});
 }
 // node_modules/axios/lib/helpers/validator.js
-var Ya = {};
+var no = {};
 [
 	"object",
 	"boolean",
@@ -3058,23 +3092,23 @@ var Ya = {};
 	"string",
 	"symbol"
 ].forEach((e, t) => {
-	Ya[e] = function(n) {
+	no[e] = function(n) {
 		return typeof n === e || "a" + (t < 1 ? "n " : " ") + e;
 	};
 });
-var Xa = {};
-Ya.transitional = function(e, t, n) {
+var ro = {};
+no.transitional = function(e, t, n) {
 	function r(e, t) {
 		return "[Axios v" + ka + "] Transitional option '" + e + "'" + t + (n ? ". " + n : "");
 	}
 	return (n, i, a) => {
 		if (e === !1) throw new R(r(i, " has been removed" + (t ? " in " + t : "")), R.ERR_DEPRECATED);
-		return t && !Xa[i] && (Xa[i] = !0, console.warn(r(i, " has been deprecated since v" + t + " and will be removed in the near future"))), !e || e(n, i, a);
+		return t && !ro[i] && (ro[i] = !0, console.warn(r(i, " has been deprecated since v" + t + " and will be removed in the near future"))), !e || e(n, i, a);
 	};
-}, Ya.spelling = function(e) {
+}, no.spelling = function(e) {
 	return (t, n) => (console.warn(`${n} is likely a misspelling of ${e}`), !0);
 };
-function Za(e, t, n) {
+function io(e, t, n) {
 	if (typeof e != "object" || !e) throw new R("options must be an object", R.ERR_BAD_OPTION_VALUE);
 	let r = Object.keys(e), i = r.length;
 	for (; i-- > 0;) {
@@ -3085,10 +3119,10 @@ function Za(e, t, n) {
 		} else if (n !== !0) throw new R("Unknown option " + a, R.ERR_BAD_OPTION);
 	}
 }
-var Qa = {
-	assertOptions: Za,
-	validators: Ya
-}, V = Qa.validators, $a = (e) => {
+var ao = {
+	assertOptions: io,
+	validators: no
+}, V = ao.validators, oo = (e) => {
 	if (e == null || I.isPlainObject(e) || e instanceof L) return !0;
 	try {
 		return I.isObject(e) && I.getSafeProp(e, Symbol.toStringTag) === "AxiosHeaders" && [
@@ -3106,7 +3140,7 @@ var Qa = {
 	} catch {
 		return !1;
 	}
-}, eo = class {
+}, so = class {
 	constructor(e) {
 		this.defaults = e || {}, this.interceptors = {
 			request: new $r(),
@@ -3137,7 +3171,7 @@ var Qa = {
 	_request(e, t) {
 		typeof e == "string" ? (t ||= {}, t.url = e) : t = e || {}, t = ea(this.defaults, t);
 		let { transitional: n, paramsSerializer: r, headers: i } = t;
-		n !== void 0 && Qa.assertOptions(n, {
+		n !== void 0 && ao.assertOptions(n, {
 			silentJSONParsing: V.transitional(V.boolean),
 			forcedJSONParsing: V.transitional(V.boolean),
 			clarifyTimeoutError: V.transitional(V.boolean),
@@ -3145,16 +3179,16 @@ var Qa = {
 			advertiseZstdAcceptEncoding: V.transitional(V.boolean),
 			validateStatusUndefinedResolves: V.transitional(V.boolean),
 			encodeBasicAuthUsername: V.transitional(V.boolean)
-		}, !1), r != null && (I.isFunction(r) ? t.paramsSerializer = { serialize: r } : Qa.assertOptions(r, {
+		}, !1), r != null && (I.isFunction(r) ? t.paramsSerializer = { serialize: r } : ao.assertOptions(r, {
 			encode: V.function,
 			serialize: V.function
-		}, !0)), t.allowAbsoluteUrls !== void 0 || (I.hasOwnProp(this.defaults, "allowAbsoluteUrls") && this.defaults.allowAbsoluteUrls !== void 0 ? t.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls : t.allowAbsoluteUrls = !0), Qa.assertOptions(t, {
+		}, !0)), t.allowAbsoluteUrls !== void 0 || (I.hasOwnProp(this.defaults, "allowAbsoluteUrls") && this.defaults.allowAbsoluteUrls !== void 0 ? t.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls : t.allowAbsoluteUrls = !0), ao.assertOptions(t, {
 			baseUrl: V.spelling("baseURL"),
 			withXsrfToken: V.spelling("withXSRFToken")
 		}, !0), t.method = (I.getSafeProp(t, "method") || I.getSafeProp(this.defaults, "method") || "get").toLowerCase();
-		let a = I.getSafeProp(i, "common"), o = I.getSafeProp(i, t.method), s = i && I.merge($a(a) ? a : void 0, $a(o) ? o : void 0);
+		let a = I.getSafeProp(i, "common"), o = I.getSafeProp(i, t.method), s = i && I.merge(oo(a) ? a : void 0, oo(o) ? o : void 0);
 		i && I.forEach(gi.concat("common"), (e) => {
-			$a(I.getSafeProp(i, e)) && delete i[e];
+			oo(I.getSafeProp(i, e)) && delete i[e];
 		}), t.headers = L.concat(s, i);
 		let c = [], l = !0;
 		this.interceptors.request.forEach(function(e) {
@@ -3169,7 +3203,7 @@ var Qa = {
 		});
 		let d, f = 0, p;
 		if (!l) {
-			let e = [Ja.bind(this), void 0];
+			let e = [to.bind(this), void 0];
 			for (e.unshift(...c), e.push(...u), p = e.length, d = Promise.resolve(t); f < p;) d = d.then(e[f++], e[f++]);
 			return d;
 		}
@@ -3186,7 +3220,7 @@ var Qa = {
 				}
 				try {
 					let n = t.call(this, e);
-					I.isThenable(n) && (d = Promise.resolve(n).then(() => Ja.call(this, m)));
+					I.isThenable(n) && (d = Promise.resolve(n).then(() => to.call(this, m)));
 				} catch (e) {
 					d = Promise.reject(e);
 				}
@@ -3194,7 +3228,7 @@ var Qa = {
 			}
 		}
 		if (!d) try {
-			d = Ja.call(this, m);
+			d = to.call(this, m);
 		} catch (e) {
 			d = Promise.reject(e);
 		}
@@ -3202,7 +3236,7 @@ var Qa = {
 		return d;
 	}
 	getUri(e) {
-		return e = ea(this.defaults, e), qr(Vi(e.baseURL, e.url, e.allowAbsoluteUrls, e), e.params, e.paramsSerializer);
+		return e = ea(this.defaults, e), Za(e, () => Xa.getAdapter(e.adapter || yi.adapter, e)), qr(Vi(e.baseURL, e.url, e.allowAbsoluteUrls, e), e.params, e.paramsSerializer);
 	}
 };
 I.forEach([
@@ -3211,7 +3245,7 @@ I.forEach([
 	"head",
 	"options"
 ], function(e) {
-	eo.prototype[e] = async function(t, n) {
+	so.prototype[e] = async function(t, n) {
 		return this.request(ea(n || {}, {
 			method: e,
 			url: t,
@@ -3234,10 +3268,10 @@ I.forEach([
 			}));
 		};
 	}
-	eo.prototype[e] = t(), e !== "query" && (eo.prototype[e + "Form"] = t(!0));
+	so.prototype[e] = t(), e !== "query" && (so.prototype[e + "Form"] = t(!0));
 });
 // node_modules/axios/lib/cancel/CancelToken.js
-var to = class e {
+var co = class e {
 	constructor(e) {
 		if (typeof e != "function") throw TypeError("executor must be a function.");
 		let t;
@@ -3287,19 +3321,7 @@ var to = class e {
 			cancel: t
 		};
 	}
-};
-// node_modules/axios/lib/helpers/spread.js
-function no(e) {
-	return function(t) {
-		return e.apply(null, t);
-	};
-}
-// node_modules/axios/lib/helpers/isAxiosError.js
-function ro(e) {
-	return I.isObject(e) && e.isAxiosError === !0;
-}
-// node_modules/axios/lib/helpers/HttpStatusCode.js
-var io = {
+}, lo = {
 	Continue: 100,
 	SwitchingProtocols: 101,
 	Processing: 102,
@@ -3373,26 +3395,32 @@ var io = {
 	SslHandshakeFailed: 525,
 	InvalidSslCertificate: 526
 };
-Object.entries(io).forEach(([e, t]) => {
-	io[t] === void 0 && (io[t] = e);
+Object.entries(lo).forEach(([e, t]) => {
+	lo[t] === void 0 && (lo[t] = e);
 });
 // node_modules/axios/lib/axios.js
-function ao(e) {
-	let t = new eo(e), n = Rt(eo.prototype.request, t);
-	return I.extend(n, eo.prototype, t, { allOwnKeys: !0 }), I.extend(n, t, null, { allOwnKeys: !0 }), n.create = function(t) {
-		return ao(ea(e, t));
+function uo(e) {
+	let t = new so(e), n = Rt(so.prototype.request, t);
+	return I.extend(n, so.prototype, t, { allOwnKeys: !0 }), I.extend(n, t, null, { allOwnKeys: !0 }), n.create = function(t) {
+		return uo(ea(e, t));
 	}, n;
 }
-var H = ao(yi);
-H.Axios = eo, H.CanceledError = Si, H.CancelToken = to, H.isCancel = xi, H.VERSION = ka, H.toFormData = Hr, H.AxiosError = R, H.Cancel = H.CanceledError, H.all = function(e) {
+var H = uo(yi);
+H.Axios = so, H.CanceledError = Si, H.CancelToken = co, H.isCancel = xi, H.VERSION = ka, H.toFormData = Hr, H.AxiosError = R, H.Cancel = H.CanceledError, H.all = function(e) {
 	return Promise.all(e);
-}, H.spread = no, H.isAxiosError = ro, H.mergeConfig = ea, H.AxiosHeaders = L, H.formToJSON = (e) => hi(I.isHTMLForm(e) ? new FormData(e) : e), H.getAdapter = Wa.getAdapter, H.HttpStatusCode = io, H.default = H;
+}, H.spread = function(e) {
+	return function(t) {
+		return e.apply(null, t);
+	};
+}, H.isAxiosError = function(e) {
+	return I.isObject(e) && e.isAxiosError === !0;
+}, H.mergeConfig = ea, H.AxiosHeaders = L, H.formToJSON = (e) => hi(I.isHTMLForm(e) ? new FormData(e) : e), H.getAdapter = Xa.getAdapter, H.HttpStatusCode = lo, H.default = H;
 // \0plugin-vue:export-helper
-var oo = (e, t) => {
+var fo = (e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, so = {
+}, po = {
 	created() {
 		this.getWeek(0);
 	},
@@ -3469,20 +3497,20 @@ var oo = (e, t) => {
 			label: this.$vui.i18n().vuiOrchestra.orchestra[e.name]
 		}));
 	} }
-}, U = window.Vue.toDisplayString, W = window.Vue.createElementVNode, co = window.Vue.resolveComponent, G = window.Vue.createVNode, lo = window.Vue.withCtx, uo = window.Vue.createTextVNode, fo = window.Vue.openBlock, po = window.Vue.createElementBlock;
+}, U = window.Vue.toDisplayString, W = window.Vue.createElementVNode, mo = window.Vue.resolveComponent, G = window.Vue.createVNode, ho = window.Vue.withCtx, go = window.Vue.createTextVNode, _o = window.Vue.openBlock, vo = window.Vue.createElementBlock;
 window.Vue.createCommentVNode;
-var mo = { class: "row justify-center" }, ho = { style: { width: "1300px" } }, go = { class: "text-h5 row q-mt-lg" }, _o = { class: "q-mx-auto" }, vo = { class: "row q-mt-lg" }, yo = { class: "row q-mt-lg" }, bo = { class: "q-mx-auto q-gutter-md" }, xo = { class: "q-pa-md" }, So = { class: "row q-col-gutter-x-md" }, Co = { class: "col text-center" }, wo = { class: "col text-center" }, To = { class: "col text-center" }, Eo = { class: "row q-col-gutter-x-md" }, Do = { class: "col text-center" }, Oo = { class: "col text-center" }, ko = { class: "col text-center" }, Ao = { class: "full-width row flex-center q-gutter-sm" }, jo = { key: 0 }, Mo = { key: 1 }, No = { key: 2 };
-function Po(e, t, n, r, i, a) {
-	let o = co("q-tab"), s = co("q-tabs"), c = co("q-btn"), l = co("q-td"), u = co("q-icon"), d = co("q-tr"), f = co("q-spinner"), p = co("q-table");
-	return fo(), po("div", mo, [W("div", ho, [
-		W("div", go, [W("div", _o, U(e.$vui.i18n().vuiOrchestra.orchestra.title.part1) + " " + U(i.startOfWeek) + " " + U(e.$vui.i18n().vuiOrchestra.orchestra.title.part2) + " " + U(i.endOfWeek), 1)]),
-		W("div", vo, [G(s, {
+var yo = { class: "row justify-center" }, bo = { style: { width: "1300px" } }, xo = { class: "text-h5 row q-mt-lg" }, So = { class: "q-mx-auto" }, Co = { class: "row q-mt-lg" }, wo = { class: "row q-mt-lg" }, To = { class: "q-mx-auto q-gutter-md" }, Eo = { class: "q-pa-md" }, Do = { class: "row q-col-gutter-x-md" }, Oo = { class: "col text-center" }, ko = { class: "col text-center" }, Ao = { class: "col text-center" }, jo = { class: "row q-col-gutter-x-md" }, Mo = { class: "col text-center" }, No = { class: "col text-center" }, Po = { class: "col text-center" }, Fo = { class: "full-width row flex-center q-gutter-sm" }, Io = { key: 0 }, Lo = { key: 1 }, Ro = { key: 2 };
+function zo(e, t, n, r, i, a) {
+	let o = mo("q-tab"), s = mo("q-tabs"), c = mo("q-btn"), l = mo("q-td"), u = mo("q-icon"), d = mo("q-tr"), f = mo("q-spinner"), p = mo("q-table");
+	return _o(), vo("div", yo, [W("div", bo, [
+		W("div", xo, [W("div", So, U(e.$vui.i18n().vuiOrchestra.orchestra.title.part1) + " " + U(i.startOfWeek) + " " + U(e.$vui.i18n().vuiOrchestra.orchestra.title.part2) + " " + U(i.endOfWeek), 1)]),
+		W("div", Co, [G(s, {
 			modelValue: i.tab,
 			"onUpdate:modelValue": t[4] ||= (e) => i.tab = e,
 			"inline-label": "",
 			class: "text-primary q-mx-auto"
 		}, {
-			default: lo(() => [
+			default: ho(() => [
 				G(o, {
 					name: "all",
 					icon: "list",
@@ -3513,7 +3541,7 @@ function Po(e, t, n, r, i, a) {
 			]),
 			_: 1
 		}, 8, ["modelValue"])]),
-		W("div", yo, [W("div", bo, [
+		W("div", wo, [W("div", To, [
 			G(c, {
 				color: "primary",
 				icon: "navigate_before",
@@ -3533,48 +3561,48 @@ function Po(e, t, n, r, i, a) {
 				onClick: t[7] ||= (e) => a.getWeek(1)
 			}, null, 8, ["label"])
 		])]),
-		W("div", xo, [G(p, {
+		W("div", Eo, [G(p, {
 			rows: i.data,
 			columns: i.columns,
 			"row-key": "name",
 			loading: i.loading
 		}, {
-			body: lo((t) => [G(d, {
+			body: ho((t) => [G(d, {
 				props: t,
 				onClick: (n) => e.$router.push("/process/" + t.row.processName)
 			}, {
-				default: lo(() => [
+				default: ho(() => [
 					G(l, {
 						key: "processLabel",
 						props: t
 					}, {
-						default: lo(() => [uo(U(t.row.processLabel), 1)]),
+						default: ho(() => [go(U(t.row.processLabel), 1)]),
 						_: 2
 					}, 1032, ["props"]),
 					G(l, {
 						key: "state",
 						props: t
 					}, {
-						default: lo(() => [W("div", So, [
-							W("div", Co, [G(u, {
+						default: ho(() => [W("div", Do, [
+							W("div", Oo, [G(u, {
 								name: "done",
 								size: "sm",
 								class: "text-green"
 							})]),
-							W("div", wo, [G(u, {
+							W("div", ko, [G(u, {
 								name: "error",
 								size: "sm",
 								class: "text-red"
 							})]),
-							W("div", To, [G(u, {
+							W("div", Ao, [G(u, {
 								name: "timer_off",
 								size: "sm",
 								class: "text-grey"
 							})])
-						]), W("div", Eo, [
-							W("div", Do, U(t.row.successfulCount), 1),
-							W("div", Oo, U(t.row.errorsCount), 1),
-							W("div", ko, U(t.row.misfiredCount), 1)
+						]), W("div", jo, [
+							W("div", Mo, U(t.row.successfulCount), 1),
+							W("div", No, U(t.row.errorsCount), 1),
+							W("div", Po, U(t.row.misfiredCount), 1)
 						])]),
 						_: 2
 					}, 1032, ["props"]),
@@ -3582,20 +3610,20 @@ function Po(e, t, n, r, i, a) {
 						key: "lastExecutionTime",
 						props: t
 					}, {
-						default: lo(() => [uo(U(t.row.lastExecutionTime), 1)]),
+						default: ho(() => [go(U(t.row.lastExecutionTime), 1)]),
 						_: 2
 					}, 1032, ["props"]),
 					G(l, {
 						key: "nextExecutionTime",
 						props: t
 					}, {
-						default: lo(() => [uo(U(t.row.nextExecutionTime), 1)]),
+						default: ho(() => [go(U(t.row.nextExecutionTime), 1)]),
 						_: 2
 					}, 1032, ["props"])
 				]),
 				_: 2
 			}, 1032, ["props", "onClick"])]),
-			"no-data": lo(() => [W("div", Ao, [i.loading ? (fo(), po("span", jo, [uo(U(e.$vui.i18n().vuiOrchestra.orchestra.loading) + " ", 1), G(f)])) : i.fail ? (fo(), po("span", Mo, U(e.$vui.i18n().vuiOrchestra.orchestra.connectionFailed), 1)) : (fo(), po("span", No, U(e.$vui.i18n().vuiOrchestra.orchestra.noData), 1))])]),
+			"no-data": ho(() => [W("div", Fo, [i.loading ? (_o(), vo("span", Io, [go(U(e.$vui.i18n().vuiOrchestra.orchestra.loading) + " ", 1), G(f)])) : i.fail ? (_o(), vo("span", Lo, U(e.$vui.i18n().vuiOrchestra.orchestra.connectionFailed), 1)) : (_o(), vo("span", Ro, U(e.$vui.i18n().vuiOrchestra.orchestra.noData), 1))])]),
 			_: 1
 		}, 8, [
 			"rows",
@@ -3604,7 +3632,7 @@ function Po(e, t, n, r, i, a) {
 		])])
 	])]);
 }
-var Fo = /*#__PURE__*/ oo(so, [["render", Po]]), Io = {
+var Bo = /*#__PURE__*/ fo(po, [["render", zo]]), Vo = {
 	created() {
 		H.get(`${this.apiUrl}/definitions/${this.$props.processName}`).then((e) => {
 			this.processInfo = e.data, this.form.technical = {
@@ -3725,39 +3753,39 @@ var Fo = /*#__PURE__*/ oo(so, [["render", Po]]), Io = {
 			}).then(this.$router.go()).catch(console.error) : e == "settings" && H.put(`${this.apiUrl}/definitions/${this.$props.processName}/params`, { initialParams: this.form.settings }).then(this.$router.go()).catch(console.error);
 		}
 	}
-}, K = window.Vue.toDisplayString, q = window.Vue.openBlock, J = window.Vue.createElementBlock, Lo = window.Vue.createCommentVNode, Y = window.Vue.resolveComponent, X = window.Vue.createVNode, Z = window.Vue.createElementVNode, Q = window.Vue.withCtx, $ = window.Vue.createTextVNode, Ro = window.Vue.createBlock, zo = window.Vue.renderList, Bo = window.Vue.Fragment, Vo = { class: "q-pa-md text-primary" }, Ho = { class: "text-h4 q-mb-md" }, Uo = { key: 0 }, Wo = { key: 1 }, Go = { class: "text-h6" }, Ko = { class: "col" }, qo = { class: "text-weight-medium" }, Jo = { class: "col" }, Yo = { class: "text-weight-medium" }, Xo = { class: "col" }, Zo = { class: "text-weight-medium" }, Qo = { class: "text-h6" }, $o = { class: "text-h6" }, es = { key: 0 }, ts = { class: "q-gutter-sm" }, ns = { class: "q-gutter-sm" }, rs = { key: 1 }, is = { class: "text-h6" }, as = { key: 0 }, os = { key: 0 }, ss = { key: 1 }, cs = { class: "q-pa-md" }, ls = { class: "text-h4 q-gutter-x-md q-mx-auto row" }, us = { class: "col" }, ds = { class: "col-auto" }, fs = { class: "text-h5" }, ps = {
+}, K = window.Vue.toDisplayString, q = window.Vue.openBlock, J = window.Vue.createElementBlock, Ho = window.Vue.createCommentVNode, Y = window.Vue.resolveComponent, X = window.Vue.createVNode, Z = window.Vue.createElementVNode, Q = window.Vue.withCtx, $ = window.Vue.createTextVNode, Uo = window.Vue.createBlock, Wo = window.Vue.renderList, Go = window.Vue.Fragment, Ko = { class: "q-pa-md text-primary" }, qo = { class: "text-h4 q-mb-md" }, Jo = { key: 0 }, Yo = { key: 1 }, Xo = { class: "text-h6" }, Zo = { class: "col" }, Qo = { class: "text-weight-medium" }, $o = { class: "col" }, es = { class: "text-weight-medium" }, ts = { class: "col" }, ns = { class: "text-weight-medium" }, rs = { class: "text-h6" }, is = { class: "text-h6" }, as = { key: 0 }, os = { class: "q-gutter-sm" }, ss = { class: "q-gutter-sm" }, cs = { key: 1 }, ls = { class: "text-h6" }, us = { key: 0 }, ds = { key: 0 }, fs = { key: 1 }, ps = { class: "q-pa-md" }, ms = { class: "text-h4 q-gutter-x-md q-mx-auto row" }, hs = { class: "col" }, gs = { class: "col-auto" }, _s = { class: "text-h5" }, vs = {
 	style: { "max-width": "400px" },
 	class: "text-primary"
-}, ms = { class: "text-weight-medium" }, hs = { class: "text-weight-medium" }, gs = { class: "text-weight-medium" }, _s = { class: "text-h5" }, vs = { style: { "max-width": "400px" } }, ys = { class: "text-weight-medium" }, bs = { class: "text-weight-medium" }, xs = { class: "text-weight-medium" }, Ss = { class: "text-weight-medium" }, Cs = { class: "text-weight-medium" }, ws = { class: "row justify-center q-my-md" }, Ts = { key: 0 }, Es = {
+}, ys = { class: "text-weight-medium" }, bs = { class: "text-weight-medium" }, xs = { class: "text-weight-medium" }, Ss = { class: "text-h5" }, Cs = { style: { "max-width": "400px" } }, ws = { class: "text-weight-medium" }, Ts = { class: "text-weight-medium" }, Es = { class: "text-weight-medium" }, Ds = { class: "text-weight-medium" }, Os = { class: "text-weight-medium" }, ks = { class: "row justify-center q-my-md" }, As = { key: 0 }, js = {
 	key: 1,
 	class: "text-weight-medium"
 };
-function Ds(e, t, n, r, i, a) {
+function Ms(e, t, n, r, i, a) {
 	let o = Y("q-spinner-ios"), s = Y("q-card-section"), c = Y("q-separator"), l = Y("q-icon"), u = Y("q-item-section"), d = Y("q-item"), f = Y("q-list"), p = Y("q-btn"), m = Y("q-card"), h = Y("q-input"), g = Y("q-radio"), _ = Y("q-form"), v = Y("q-tab"), y = Y("q-tabs"), ee = Y("q-avatar"), b = Y("q-tooltip"), x = Y("q-tab-panel"), S = Y("q-expansion-item"), te = Y("q-tab-panels"), ne = Y("q-splitter"), C = Y("q-infinite-scroll");
-	return q(), Ro(ne, {
+	return q(), Uo(ne, {
 		modelValue: i.splitterModel,
 		"onUpdate:modelValue": t[16] ||= (e) => i.splitterModel = e,
 		style: { height: "85vh" },
 		limits: [0, 100]
 	}, {
-		before: Q(() => [Z("div", Vo, [
-			Z("div", Ho, [i.processInfo.label || i.errorMessage ? (q(), J("div", Uo, K(i.processInfo.label || i.errorMessage), 1)) : (q(), J("div", Wo, [X(o, {
+		before: Q(() => [Z("div", Ko, [
+			Z("div", qo, [i.processInfo.label || i.errorMessage ? (q(), J("div", Jo, K(i.processInfo.label || i.errorMessage), 1)) : (q(), J("div", Yo, [X(o, {
 				color: "primary",
 				size: "sm"
 			})]))]),
 			X(m, { class: "my-card" }, {
 				default: Q(() => [
 					X(s, null, {
-						default: Q(() => [Z("div", Go, K(e.$vui.i18n().vuiOrchestra.orchestra.totalExecutions), 1)]),
+						default: Q(() => [Z("div", Xo, K(e.$vui.i18n().vuiOrchestra.orchestra.totalExecutions), 1)]),
 						_: 1
 					}),
 					X(c, { inset: "" }),
 					X(s, { class: "row" }, {
 						default: Q(() => [
-							Z("div", Ko, [X(f, null, {
+							Z("div", Zo, [X(f, null, {
 								default: Q(() => [X(d, null, {
 									default: Q(() => [X(u, null, {
-										default: Q(() => [Z("div", qo, [X(l, {
+										default: Q(() => [Z("div", Qo, [X(l, {
 											color: "green",
 											name: "done",
 											size: "sm"
@@ -3768,10 +3796,10 @@ function Ds(e, t, n, r, i, a) {
 								})]),
 								_: 1
 							})]),
-							Z("div", Jo, [X(f, null, {
+							Z("div", $o, [X(f, null, {
 								default: Q(() => [X(d, null, {
 									default: Q(() => [X(u, null, {
-										default: Q(() => [Z("div", Yo, [X(l, {
+										default: Q(() => [Z("div", es, [X(l, {
 											color: "red",
 											name: "error",
 											size: "sm"
@@ -3782,10 +3810,10 @@ function Ds(e, t, n, r, i, a) {
 								})]),
 								_: 1
 							})]),
-							Z("div", Xo, [X(f, null, {
+							Z("div", ts, [X(f, null, {
 								default: Q(() => [X(d, null, {
 									default: Q(() => [X(u, null, {
-										default: Q(() => [Z("div", Zo, [X(l, {
+										default: Q(() => [Z("div", ns, [X(l, {
 											color: "grey",
 											name: "timer_off",
 											size: "sm"
@@ -3800,7 +3828,7 @@ function Ds(e, t, n, r, i, a) {
 						_: 1
 					}),
 					X(c, { inset: "" }),
-					n.orchestraUiReadOnly ? Lo("", !0) : (q(), Ro(s, { key: 0 }, {
+					n.orchestraUiReadOnly ? Ho("", !0) : (q(), Uo(s, { key: 0 }, {
 						default: Q(() => [X(p, {
 							label: e.$vui.i18n().vuiOrchestra.orchestra.executeNow,
 							onClick: t[0] ||= (e) => a.executeNow(i.processInfo.definitionId),
@@ -3812,19 +3840,19 @@ function Ds(e, t, n, r, i, a) {
 				]),
 				_: 1
 			}),
-			i.processInfo.metadatas && Object.keys(i.processInfo.metadatas).length > 0 ? (q(), Ro(m, {
+			i.processInfo.metadatas && Object.keys(i.processInfo.metadatas).length > 0 ? (q(), Uo(m, {
 				key: 0,
 				class: "my-card q-mt-lg text-primary"
 			}, {
 				default: Q(() => [
 					X(s, null, {
-						default: Q(() => [Z("div", Qo, K(e.$vui.i18n().vuiOrchestra.orchestra.functionalId), 1)]),
+						default: Q(() => [Z("div", rs, K(e.$vui.i18n().vuiOrchestra.orchestra.functionalId), 1)]),
 						_: 1
 					}),
 					X(c, { inset: "" }),
 					X(s, null, {
 						default: Q(() => [X(f, { dense: "" }, {
-							default: Q(() => [(q(!0), J(Bo, null, zo(i.processInfo.metadatas, (e, t) => (q(), J("div", { key: t }, [X(d, null, {
+							default: Q(() => [(q(!0), J(Go, null, Wo(i.processInfo.metadatas, (e, t) => (q(), J("div", { key: t }, [X(d, null, {
 								default: Q(() => [X(u, { class: "text-weight-medium" }, {
 									default: Q(() => [$(K(t), 1)]),
 									_: 2
@@ -3840,11 +3868,11 @@ function Ds(e, t, n, r, i, a) {
 					})
 				]),
 				_: 1
-			})) : Lo("", !0),
+			})) : Ho("", !0),
 			X(m, { class: "my-card q-mt-lg text-primary" }, {
 				default: Q(() => [
 					X(s, null, {
-						default: Q(() => [Z("div", $o, [$(K(e.$vui.i18n().vuiOrchestra.orchestra.technicalId) + " ", 1), n.orchestraUiReadOnly ? Lo("", !0) : (q(), Ro(p, {
+						default: Q(() => [Z("div", is, [$(K(e.$vui.i18n().vuiOrchestra.orchestra.technicalId) + " ", 1), n.orchestraUiReadOnly ? Ho("", !0) : (q(), Uo(p, {
 							key: 0,
 							round: "",
 							color: "indigo",
@@ -3858,7 +3886,7 @@ function Ds(e, t, n, r, i, a) {
 					X(c, { inset: "" }),
 					X(s, { class: "q-gutter-sm" }, {
 						default: Q(() => [Z("div", null, [X(f, { dense: "" }, {
-							default: Q(() => [i.editMode.technical ? (q(), J("div", es, [X(_, { onSubmit: t[8] ||= (e) => a.onSubmit("technical") }, {
+							default: Q(() => [i.editMode.technical ? (q(), J("div", as, [X(_, { onSubmit: t[8] ||= (e) => a.onSubmit("technical") }, {
 								default: Q(() => [
 									X(d, null, {
 										default: Q(() => [X(u, { class: "text-weight-medium" }, {
@@ -3890,7 +3918,7 @@ function Ds(e, t, n, r, i, a) {
 											default: Q(() => [$(K(e.$vui.i18n().vuiOrchestra.orchestra.active), 1)]),
 											_: 1
 										}), X(u, { side: "" }, {
-											default: Q(() => [Z("div", ts, [X(g, {
+											default: Q(() => [Z("div", os, [X(g, {
 												size: "xs",
 												modelValue: i.form.technical.active,
 												"onUpdate:modelValue": t[3] ||= (e) => i.form.technical.active = e,
@@ -3912,7 +3940,7 @@ function Ds(e, t, n, r, i, a) {
 											default: Q(() => [$(K(e.$vui.i18n().vuiOrchestra.orchestra.multiExecution), 1)]),
 											_: 1
 										}), X(u, { side: "" }, {
-											default: Q(() => [Z("div", ns, [X(g, {
+											default: Q(() => [Z("div", ss, [X(g, {
 												size: "xs",
 												modelValue: i.form.technical.multiExecution,
 												"onUpdate:modelValue": t[5] ||= (e) => i.form.technical.multiExecution = e,
@@ -3946,7 +3974,7 @@ function Ds(e, t, n, r, i, a) {
 										_: 1
 									}),
 									Z("div", null, [X(d, null, {
-										default: Q(() => [n.orchestraUiReadOnly ? Lo("", !0) : (q(), Ro(p, {
+										default: Q(() => [n.orchestraUiReadOnly ? Ho("", !0) : (q(), Uo(p, {
 											key: 0,
 											label: e.$vui.i18n().vuiOrchestra.orchestra.submit,
 											type: "submit",
@@ -3957,7 +3985,7 @@ function Ds(e, t, n, r, i, a) {
 									})])
 								]),
 								_: 1
-							})])) : (q(), J("div", rs, [
+							})])) : (q(), J("div", cs, [
 								X(d, null, {
 									default: Q(() => [X(u, { class: "text-weight-medium" }, {
 										default: Q(() => [$(K(e.$vui.i18n().vuiOrchestra.orchestra.processName), 1)]),
@@ -4019,7 +4047,7 @@ function Ds(e, t, n, r, i, a) {
 			X(m, { class: "my-card q-mt-lg text-primary" }, {
 				default: Q(() => [
 					X(s, null, {
-						default: Q(() => [Z("div", is, [$(K(e.$vui.i18n().vuiOrchestra.orchestra.settings) + " ", 1), n.orchestraUiReadOnly ? Lo("", !0) : (q(), Ro(p, {
+						default: Q(() => [Z("div", ls, [$(K(e.$vui.i18n().vuiOrchestra.orchestra.settings) + " ", 1), n.orchestraUiReadOnly ? Ho("", !0) : (q(), Uo(p, {
 							key: 0,
 							round: "",
 							color: "indigo",
@@ -4033,8 +4061,8 @@ function Ds(e, t, n, r, i, a) {
 					X(c, { inset: "" }),
 					X(s, null, {
 						default: Q(() => [X(f, { dense: "" }, {
-							default: Q(() => [i.processInfo.triggeringStrategy && i.processInfo.triggeringStrategy.initialParams ? (q(), J("div", as, [i.editMode.settings ? (q(), J("div", os, [X(_, { onSubmit: t[10] ||= (e) => a.onSubmit("settings") }, {
-								default: Q(() => [(q(!0), J(Bo, null, zo(i.processInfo.triggeringStrategy.initialParams, (t, n) => (q(), J("div", { key: n }, [X(d, null, {
+							default: Q(() => [i.processInfo.triggeringStrategy && i.processInfo.triggeringStrategy.initialParams ? (q(), J("div", us, [i.editMode.settings ? (q(), J("div", ds, [X(_, { onSubmit: t[10] ||= (e) => a.onSubmit("settings") }, {
+								default: Q(() => [(q(!0), J(Go, null, Wo(i.processInfo.triggeringStrategy.initialParams, (t, n) => (q(), J("div", { key: n }, [X(d, null, {
 									default: Q(() => [X(u, { class: "text-weight-medium" }, {
 										default: Q(() => [$(K(n), 1)]),
 										_: 2
@@ -4053,7 +4081,7 @@ function Ds(e, t, n, r, i, a) {
 									}, 1024)]),
 									_: 2
 								}, 1024)]))), 128)), Z("div", null, [X(d, null, {
-									default: Q(() => [n.orchestraUiReadOnly ? Lo("", !0) : (q(), Ro(p, {
+									default: Q(() => [n.orchestraUiReadOnly ? Ho("", !0) : (q(), Uo(p, {
 										key: 0,
 										label: e.$vui.i18n().vuiOrchestra.orchestra.submit,
 										type: "submit",
@@ -4063,7 +4091,7 @@ function Ds(e, t, n, r, i, a) {
 									_: 1
 								})])]),
 								_: 1
-							})])) : (q(), J("div", ss, [(q(!0), J(Bo, null, zo(i.processInfo.triggeringStrategy.initialParams, (e, t) => (q(), J("div", { key: t }, [X(d, null, {
+							})])) : (q(), J("div", fs, [(q(!0), J(Go, null, Wo(i.processInfo.triggeringStrategy.initialParams, (e, t) => (q(), J("div", { key: t }, [X(d, null, {
 								default: Q(() => [X(u, { class: "text-weight-medium" }, {
 									default: Q(() => [$(K(t), 1)]),
 									_: 2
@@ -4072,7 +4100,7 @@ function Ds(e, t, n, r, i, a) {
 									_: 2
 								}, 1024)]),
 								_: 2
-							}, 1024)]))), 128))]))])) : Lo("", !0)]),
+							}, 1024)]))), 128))]))])) : Ho("", !0)]),
 							_: 1
 						})]),
 						_: 1
@@ -4081,7 +4109,7 @@ function Ds(e, t, n, r, i, a) {
 				_: 1
 			})
 		])]),
-		after: Q(() => [Z("div", cs, [Z("div", ls, [Z("div", us, K(e.$vui.i18n().vuiOrchestra.orchestra.executions), 1), Z("div", ds, [X(y, {
+		after: Q(() => [Z("div", ps, [Z("div", ms, [Z("div", hs, K(e.$vui.i18n().vuiOrchestra.orchestra.executions), 1), Z("div", gs, [X(y, {
 			modelValue: i.filterTab,
 			"onUpdate:modelValue": t[14] ||= (e) => i.filterTab = e,
 			"inline-label": "",
@@ -4115,15 +4143,15 @@ function Ds(e, t, n, r, i, a) {
 			offset: 50,
 			"scroll-target": "div.q-splitter__panel.q-splitter__after.col"
 		}, {
-			loading: Q(() => [Z("div", ws, [!i.errorMessage && !i.executionsLoaded ? (q(), J("div", Ts, [X(o, {
+			loading: Q(() => [Z("div", ks, [!i.errorMessage && !i.executionsLoaded ? (q(), J("div", As, [X(o, {
 				color: "primary",
 				size: "2em"
-			})])) : (q(), J("div", Es, K(i.errorMessage), 1))])]),
+			})])) : (q(), J("div", js, K(i.errorMessage), 1))])]),
 			default: Q(() => [X(f, {
 				bordered: "",
 				class: "rounded-borders q-mt-sm"
 			}, {
-				default: Q(() => [(q(!0), J(Bo, null, zo(i.executions, (r) => (q(), J("div", { key: r.preId }, [X(S, {
+				default: Q(() => [(q(!0), J(Go, null, Wo(i.executions, (r) => (q(), J("div", { key: r.preId }, [X(S, {
 					"expand-separator": "",
 					onShow: (e) => a.fetchActivities(r.preId)
 				}, {
@@ -4186,13 +4214,13 @@ function Ds(e, t, n, r, i, a) {
 									default: Q(() => [
 										X(x, { name: "info" }, {
 											default: Q(() => [
-												Z("div", fs, K(e.$vui.i18n().vuiOrchestra.orchestra.informations), 1),
+												Z("div", _s, K(e.$vui.i18n().vuiOrchestra.orchestra.informations), 1),
 												X(c, { class: "q-mt-sm q-mb-md" }),
-												Z("div", ps, [X(f, { dense: "" }, {
+												Z("div", vs, [X(f, { dense: "" }, {
 													default: Q(() => [
 														X(d, null, {
 															default: Q(() => [X(u, null, {
-																default: Q(() => [Z("div", ms, K(e.$vui.i18n().vuiOrchestra.orchestra.startTime), 1)]),
+																default: Q(() => [Z("div", ys, K(e.$vui.i18n().vuiOrchestra.orchestra.startTime), 1)]),
 																_: 1
 															}), X(u, {
 																side: "",
@@ -4205,7 +4233,7 @@ function Ds(e, t, n, r, i, a) {
 														}, 1024),
 														X(d, null, {
 															default: Q(() => [X(u, null, {
-																default: Q(() => [Z("div", hs, K(e.$vui.i18n().vuiOrchestra.orchestra.endTime), 1)]),
+																default: Q(() => [Z("div", bs, K(e.$vui.i18n().vuiOrchestra.orchestra.endTime), 1)]),
 																_: 1
 															}), X(u, {
 																side: "",
@@ -4218,7 +4246,7 @@ function Ds(e, t, n, r, i, a) {
 														}, 1024),
 														X(d, null, {
 															default: Q(() => [X(u, null, {
-																default: Q(() => [Z("div", gs, K(e.$vui.i18n().vuiOrchestra.orchestra.duration), 1)]),
+																default: Q(() => [Z("div", xs, K(e.$vui.i18n().vuiOrchestra.orchestra.duration), 1)]),
 																_: 1
 															}), X(u, {
 																side: "",
@@ -4237,13 +4265,13 @@ function Ds(e, t, n, r, i, a) {
 										}, 1024),
 										X(x, { name: "activities" }, {
 											default: Q(() => [
-												Z("div", _s, K(e.$vui.i18n().vuiOrchestra.orchestra.activities), 1),
+												Z("div", Ss, K(e.$vui.i18n().vuiOrchestra.orchestra.activities), 1),
 												X(c, { class: "q-mt-sm q-mb-md" }),
 												X(f, {
 													bordered: "",
 													class: "rounded-borders"
 												}, {
-													default: Q(() => [(q(!0), J(Bo, null, zo(i.activities[r.preId], (t) => (q(), J("div", { key: t.aceId }, [X(S, { "expand-separator": "" }, {
+													default: Q(() => [(q(!0), J(Go, null, Wo(i.activities[r.preId], (t) => (q(), J("div", { key: t.aceId }, [X(S, { "expand-separator": "" }, {
 														header: Q(() => [X(u, { avatar: "" }, {
 															default: Q(() => [X(ee, {
 																icon: a.getIconFromExecutionState(t.status),
@@ -4266,11 +4294,11 @@ function Ds(e, t, n, r, i, a) {
 														}, 1024)]),
 														default: Q(() => [X(m, null, {
 															default: Q(() => [X(c), X(s, null, {
-																default: Q(() => [Z("div", vs, [X(f, { dense: "" }, {
+																default: Q(() => [Z("div", Cs, [X(f, { dense: "" }, {
 																	default: Q(() => [
 																		X(d, null, {
 																			default: Q(() => [X(u, null, {
-																				default: Q(() => [Z("div", ys, K(e.$vui.i18n().vuiOrchestra.orchestra.startTime), 1)]),
+																				default: Q(() => [Z("div", ws, K(e.$vui.i18n().vuiOrchestra.orchestra.startTime), 1)]),
 																				_: 1
 																			}), X(u, {
 																				side: "",
@@ -4283,7 +4311,7 @@ function Ds(e, t, n, r, i, a) {
 																		}, 1024),
 																		X(d, null, {
 																			default: Q(() => [X(u, null, {
-																				default: Q(() => [Z("div", bs, K(e.$vui.i18n().vuiOrchestra.orchestra.endTime), 1)]),
+																				default: Q(() => [Z("div", Ts, K(e.$vui.i18n().vuiOrchestra.orchestra.endTime), 1)]),
 																				_: 1
 																			}), X(u, {
 																				side: "",
@@ -4296,7 +4324,7 @@ function Ds(e, t, n, r, i, a) {
 																		}, 1024),
 																		X(d, null, {
 																			default: Q(() => [X(u, null, {
-																				default: Q(() => [Z("div", xs, K(e.$vui.i18n().vuiOrchestra.orchestra.duration), 1)]),
+																				default: Q(() => [Z("div", Es, K(e.$vui.i18n().vuiOrchestra.orchestra.duration), 1)]),
 																				_: 1
 																			}), X(u, {
 																				side: "",
@@ -4307,9 +4335,9 @@ function Ds(e, t, n, r, i, a) {
 																			}, 1024)]),
 																			_: 2
 																		}, 1024),
-																		t.hasLogFile ? (q(), Ro(d, { key: 0 }, {
+																		t.hasLogFile ? (q(), Uo(d, { key: 0 }, {
 																			default: Q(() => [X(u, null, {
-																				default: Q(() => [Z("div", Ss, K(e.$vui.i18n().vuiOrchestra.orchestra.logFile), 1)]),
+																				default: Q(() => [Z("div", Ds, K(e.$vui.i18n().vuiOrchestra.orchestra.logFile), 1)]),
 																				_: 1
 																			}), X(u, {
 																				side: "",
@@ -4326,10 +4354,10 @@ function Ds(e, t, n, r, i, a) {
 																				_: 2
 																			}, 1024)]),
 																			_: 2
-																		}, 1024)) : Lo("", !0),
-																		t.hasTechnicalLog ? (q(), Ro(d, { key: 1 }, {
+																		}, 1024)) : Ho("", !0),
+																		t.hasTechnicalLog ? (q(), Uo(d, { key: 1 }, {
 																			default: Q(() => [X(u, null, {
-																				default: Q(() => [Z("div", Cs, K(e.$vui.i18n().vuiOrchestra.orchestra.technicalLogFile), 1)]),
+																				default: Q(() => [Z("div", Os, K(e.$vui.i18n().vuiOrchestra.orchestra.technicalLogFile), 1)]),
 																				_: 1
 																			}), X(u, {
 																				side: "",
@@ -4346,7 +4374,7 @@ function Ds(e, t, n, r, i, a) {
 																				_: 2
 																			}, 1024)]),
 																			_: 2
-																		}, 1024)) : Lo("", !0)
+																		}, 1024)) : Ho("", !0)
 																	]),
 																	_: 2
 																}, 1024)])]),
@@ -4361,7 +4389,7 @@ function Ds(e, t, n, r, i, a) {
 											]),
 											_: 2
 										}, 1024),
-										Lo("", !0)
+										Ho("", !0)
 									]),
 									_: 2
 								}, 1032, ["modelValue", "onUpdate:modelValue"])]),
@@ -4380,42 +4408,42 @@ function Ds(e, t, n, r, i, a) {
 		_: 1
 	}, 8, ["modelValue"]);
 }
-var Os = /*#__PURE__*/ oo(Io, [["render", Ds]]), ks = { data() {
+var Ns = /*#__PURE__*/ fo(Vo, [["render", Ms]]), Ps = { data() {
 	return {};
-} }, As = window.Vue.createElementVNode, js = window.Vue.openBlock, Ms = window.Vue.createElementBlock, Ns = { class: "text-center" };
-function Ps(e, t, n, r, i, a) {
-	return js(), Ms("div", Ns, [...t[0] ||= [
-		As("h2", null, "404 Not found", -1),
-		As("img", { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAYAAABxLuKEAAALlklEQVR4nOxc6W9c5dU/d7+zefaxPXa8O4kJcTDgkDcvLwECL4bAGxISB6K3pAWpVdU/gA8JEFBaAqWhUYC2iCKVIlREi1pRqaWiRSzqAqGLQhYq8MRL7MT27DN3mbtVz9iT2LPeO3Nn7A/8pCi+9z5zzrlnzvY8z3mG1DQNvkIh8JUWYLXiK8WUALn4f9tcMvPjuVTGNMJdXst7Vpo4ZhrBIlA1eDidke81hZa6EFKcFuoRADiD5WLM2Dz322+9eWaHWRHnO/+95tKuweY2AFBMIlmAcDpz+sswf5XRzwmSosZ4GWK8lP0X52U8Icjwza1rPu73226AJRYDPT7roZt73Xe+92XUFPd6/4tI867B5m0A8Ccz6BXBhggnlVWKomqQFGQ1JmRfflERMoiyWvCOfT4r9PttB3PX5JJn/zwwHPzlB2PRUcUEszl9KQ1zqcz9fjtdF8UoKuyNCfLla15S1PhyK4CEKOOapi+O3jngew8A3s1dY3npuu/4++dPv31mnjZD+G9vbY/et6mlFQBEM+gtxfkwd+735+b7kQvEBRkXZbVqWhtb7eqBze1bAOCT3L18bX7x4HDbSyxpTrKK87IbAEZMIbYc105EU+tCYQ6fTWVqUgqOAdx1lf/NpUqBYunabaW+u2tjgKuaU46OhQTAMGTWo7XSykdGVkfn0iJ4bWTNTn/9GqfstzOP598vZhoXR69ped5OEzUx7PVas0KHwvw9AGCpiVgeLsS5UZRd/fbaFENgALev870KAJ/nPyvqMw6WfHrvpuZ4LQy7PBYM/R2K8A4U26qlVQTDkzGuG/1hZwjcQmFVK+f6DqfotlJPFntWKphEdg82H3MyZFUMg05GoxfjFEqPUU7aWxWhIhBlZd9s8kosD1RpNSi23Nrv/TkAjBd9XuqDFpp4bvdgIFwN0+5Fa8nhfIS/GwCs1dDKA3Yhxu9ZqgmvjcSxKgih2OK10U+Xel4u/SR3bgwcNxpr0PjWJnbZvbEwbzfJnbZMxbjOpTcoAgenBTeUlpAqF2PLF6XGlM3LdoY8YTTWdHlYIPK+w7iQdad9RugUgyApe2dThSWRz2bM5bd0ukrGlhwqFSyx3YPNP3Cx+hl3eSxFfT4U5u6q0Z2wC3FubzHiLguJ6/UnmsBg+1rvS6ViSw4VKzkLTfzwgWtb5vQw9dkotYmliooYivA2ALhbD50S2DoZ49uLPUAW6rUSutzpxh532sGS36s0Tk+Jm7xnQ+Bpv42qOLDXay35vcUFBSLpTNXFniApo/NF3CgHv72yfBYSh5v7vCdQrVZprK7anybxF/7/utYL5caggNbpZssadCjCowBs08MzD/hUjNtTLi/bGRxnyfL+tK3PE7PSxDO6GOoUTBgZCDzW6WJLDuj2WIAkypMbC/MoxuzSyXMptk1EuWC5ARiGQcBBlnSnJpaA/+n1HAWAqB6GumeLBA6vPjgcPFfqea/XUtHHk6ICc6mM4WKPy8j7wlzl1UVfmZpme79vmiHx5/XyNDKNlrf1eQ6u9xcmFq+VBI+N1kVrLMyh2bbHAF9qMsrt0TWQwMFdJAj7rBRs6XKj9JzWy9To+sJbD93QdjL/Zq9PfxY+H+ZpANhpgOdtkzHOq3ew315YWvzvet+XBA4/NcDT+C7BtWuchzYF7Zev0ZSo061/8pyWVLiUFHVnp5Qo7Y3ykm76TpbAUa2SQ4uDhmvWOA8ji9dNpMrtk3ce2tz2Qe6iw2XJmrARhML8duSBOobSUzHeULBGQdhnuzKNGRnwf4YDvG5IwGr3lTa0Og5u6XBm/+4z4EY5nI/wqOjQs+1x+2SMcxmlH1isaTpcLFzd6ngUAAwv8VW7hvnRNzYH30ZTBa+Owi8fnKTCxYR4X6VxSUG6L2bAjXJgKBwcDK6ODPj+CgC/Nkyglp3IXr/tia8PBzVkutUgFMm6k7vMEHoqxlW9mTbU5sDXBuwHq/18Laven25f532jw8VoRBW6OR/JZqfdZYagbFROcUUhqxqMzQvqYND5bi17WjVtB1go4vEen1Xp91vBweibxOXASyrMJMSSxV5CkPbFBUOJBOK8rJ2a5sFnZ/Eur7VqawETNvX/3eZkfoayUofHgrc7GdXIcloozN+K6q8ij5ipGPd/eukoqgahsKiemxWxjKLByHr/bwDgY/2SFKLmDSSGJJ702ykR6cNlpXCUpWw0oWsddjzKU2rxudMdk1F92SglKtpnM7w2m5Kz77Ip6FDbXOyjRt8jH2bsrE0EnexPcjGYJnHo8rBYi4NWKxkPcqeLcaHAnRJ8ZjQhlncjVdNgMppRT18UMEHWsqyQDHes9/0CAE7V8kJgVn8MTeBHWhz05SXQbJFlp/E+f9Z6ysaesTB/CypQl9yyTkTLu1FSUNTPZniYTkjL5L+hwykGHEzN1gImNg7NtTqY4/kFMLNgPXhLE10y9oxHeVJRl2WnuyZj2b2oAqBYgqzk7CUB56Xl3krhGNy21ofmQ2O1v46JHVUkgX8/2MTM5t9fKNFLW48oazAd5/fnriNpcX8qU+hGSWEhliArKRbAbuxxp1xW6glz3sbcVrNUs509WmpFhCYWrKe1qTBzhSL8fwFAEADsUzF+2TaLqmowERXVM5euxJJ8MCQGt/R7jwNAwRdTLUztwcNx+FGrg54u9RxZj9e2kLms1JW9oPGogCsqoLgyMhnjLi8Tooxz6iKvzSTksnJu7XLHrDTxrImvYnpzohBwsM/SFUphlLm6vRY8l7kkRYOZhLAzyok7OUlZnnGk4laSA0VgcFOv5wUAiJn5IvmNQ2bAdikpnhqPCt16Bouyqk3FBOh0s5kmFsucnIzZx+ZF4CooJIdb+jypHRsCiNd8zZIvQT3aWdN+O/MspbMEZkgc6/FaMEFWmZMTCcfpGQHTqxSWxFFsOWG2UqBefb44Bq8EnUzJWJMPFHsuJkT4cCwORux3W6/H9NiSQ70aoAW/gznCGJh2/208rs2n9a+92GgCbup1H0MZvkoZy6JuneE4wMtBJxvSMzbBS3B2No2lJRV4SV9b8K39njmGIp6rVc5SqGfLvOS304f1NDr+ZTyea8yGuZRUcfnCyZKwtdt9FGV0UyQtgnqfJXit3cWcKTdAUlT4ZCJ+WY4oL+PoXjncttY7RRH4iybKWYB6K0b1WOnHrFRpNv+YSqjcEiPRsq3wpWON10rB5k73ERTHTJd2CRpx+uStdhf7abEHqIb6c6iwLpvnpGyRVwyLm2evmC/mcjRCMZrLQj3iYApb1j6fTauzaalABlkFiHJygWaCTQwMrXEeRB5YR3mzaNR5pT92uNh38m9+OFa68WA2lYH8qnzHVf6TOMAb9RFxORp2kMvGkIey3eKLmI4LaigilOQvKhqWFK9E4R6vBdY1V78dYhSNPOF2st3JvpW7KBZb8jGXzlyuEO8c8L8PAH+oo3zL0NCjfxaaeNRrpZSkIMO/ppMVeSdFFRMkBdYHbNDttR5qjJQLaPSZyDNtTub1TybioPdMFJomjAz4fwcAH9VbuKVo+GFRliIO22hC9+HLDS0Otd3FNtRaYIVO0Y7tv671FT0TTBwDODAc/BUA/L0hki3l3WiGkO3/p4/svDrAVxp3e79X6fBYCs4SNQIrde76wv1DLS+WmyqQOAZfGw6+BgBnGyrZIlbsQHqThTq6Z7A5Wer5jgFfpqWJMW07xChW8qT+/J5rmp9rKjJVQPFn/3WtLwOArvWcemBFf8LASpPH7h9qKTgTde/VAQ7FoZWRagEr/dsO8Z0bA894rVfa1VDc2TfU8gIAzKykYCutGGBI4sSB4eBE7vqBodZIk4V6amWlWgWKAQB+ZL3/cLuTAY+FhN2bmp/S2+9fT9Rjw60aEO+cnT8bF2TH6FBLD1LWSgu0WhQDsqI9rGiamyHxuuwTGcWqUQwAUIs/wrHi1gKrTDGrCqsh+K5K/CcAAP//FP712Xu+8jIAAAAASUVORK5CYII=" }, null, -1),
-		As("h4", null, "Sorry, we couldn't find the url you're looking for!", -1)
+} }, Fs = window.Vue.createElementVNode, Is = window.Vue.openBlock, Ls = window.Vue.createElementBlock, Rs = { class: "text-center" };
+function zs(e, t, n, r, i, a) {
+	return Is(), Ls("div", Rs, [...t[0] ||= [
+		Fs("h2", null, "404 Not found", -1),
+		Fs("img", { src: "data:image/png;base64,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" }, null, -1),
+		Fs("h4", null, "Sorry, we couldn't find the url you're looking for!", -1)
 	]]);
 }
-var Fs = /*#__PURE__*/ oo(ks, [["render", Ps]]);
+var Bs = /*#__PURE__*/ fo(Ps, [["render", zs]]);
 // src/router/index.js
 window.Vue;
-var Is = Lt({
+var Vs = Lt({
 	history: it(),
 	routes: [
 		{
 			path: "/",
 			name: "Home",
-			component: Fo
+			component: Bo
 		},
 		{
 			path: "/process/:name",
 			name: "Process",
-			component: Os,
+			component: Ns,
 			props: (e) => ({ processName: e.params.name })
 		},
 		{
 			path: "/:pathMatch(.*)*",
 			name: "NotFound",
-			component: Fs
+			component: Bs
 		}
 	]
-}), Ls = {
+}), Hs = {
 	name: "app",
-	router: Is,
+	router: Vs,
 	props: ["apiUrl", "readOnly"],
 	data() {
 		return { lang: "fr" };
@@ -4423,26 +4451,26 @@ var Is = Lt({
 	methods: { changeLang: function() {
 		window.Quasar.lang.set(this.lang == "fr" ? window.Quasar.lang.fr : window.Quasar.lang.en);
 	} }
-}, Rs = window.Vue.createElementVNode, zs = window.Vue.resolveComponent, Bs = window.Vue.withCtx, Vs = window.Vue.createVNode, Hs = window.Vue.createTextVNode, Us = window.Vue.openBlock, Ws = window.Vue.createBlock;
-function Gs(e, t, n, r, i, a) {
-	let o = zs("q-avatar"), s = zs("q-toolbar-title"), c = zs("q-space"), l = zs("q-btn-toggle"), u = zs("q-btn"), d = zs("q-toolbar"), f = zs("q-header"), p = zs("router-view"), m = zs("q-page-container"), h = zs("q-footer"), g = zs("q-layout");
-	return Us(), Ws(g, { view: "hHh LpR fFf" }, {
-		default: Bs(() => [
-			Vs(f, {
+}, Us = window.Vue.createElementVNode, Ws = window.Vue.resolveComponent, Gs = window.Vue.withCtx, Ks = window.Vue.createVNode, qs = window.Vue.createTextVNode, Js = window.Vue.openBlock, Ys = window.Vue.createBlock;
+function Xs(e, t, n, r, i, a) {
+	let o = Ws("q-avatar"), s = Ws("q-toolbar-title"), c = Ws("q-space"), l = Ws("q-btn-toggle"), u = Ws("q-btn"), d = Ws("q-toolbar"), f = Ws("q-header"), p = Ws("router-view"), m = Ws("q-page-container"), h = Ws("q-footer"), g = Ws("q-layout");
+	return Js(), Ys(g, { view: "hHh LpR fFf" }, {
+		default: Gs(() => [
+			Ks(f, {
 				elevated: "",
 				class: "text-white gradient-bg"
 			}, {
-				default: Bs(() => [Vs(d, { class: "" }, {
-					default: Bs(() => [
-						Vs(s, null, {
-							default: Bs(() => [Rs("div", null, [Vs(o, { onClick: t[0] ||= (t) => e.$router.push("/") }, {
-								default: Bs(() => [...t[3] ||= [Rs("img", { src: "data:image/png;base64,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" }, null, -1)]]),
+				default: Gs(() => [Ks(d, { class: "" }, {
+					default: Gs(() => [
+						Ks(s, null, {
+							default: Gs(() => [Us("div", null, [Ks(o, { onClick: t[0] ||= (t) => e.$router.push("/") }, {
+								default: Gs(() => [...t[3] ||= [Us("img", { src: "data:image/png;base64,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" }, null, -1)]]),
 								_: 1
-							}), t[4] ||= Hs("Orchestra UI ", -1)])]),
+							}), t[4] ||= qs("Orchestra UI ", -1)])]),
 							_: 1
 						}),
-						Vs(c),
-						Vs(l, {
+						Ks(c),
+						Ks(l, {
 							modelValue: i.lang,
 							"onUpdate:modelValue": t[1] ||= (e) => i.lang = e,
 							options: [{
@@ -4454,7 +4482,7 @@ function Gs(e, t, n, r, i, a) {
 							}],
 							onInput: t[2] ||= (e) => a.changeLang()
 						}, null, 8, ["modelValue"]),
-						Vs(u, {
+						Ks(u, {
 							flat: "",
 							round: "",
 							icon: "power_settings_new"
@@ -4464,20 +4492,20 @@ function Gs(e, t, n, r, i, a) {
 				})]),
 				_: 1
 			}),
-			Vs(m, null, {
-				default: Bs(() => [Vs(p, {
+			Ks(m, null, {
+				default: Gs(() => [Ks(p, {
 					"api-url": n.apiUrl,
 					"orchestra-ui-read-only": n.readOnly
 				}, null, 8, ["api-url", "orchestra-ui-read-only"])]),
 				_: 1
 			}),
-			Vs(h, {
+			Ks(h, {
 				elevated: "",
 				class: "bg-grey-8 text-white"
 			}, {
-				default: Bs(() => [Vs(d, null, {
-					default: Bs(() => [Vs(s, { class: "absolute-center" }, {
-						default: Bs(() => [...t[5] ||= [Hs(" Copyright © 2020 - 2026 ", -1)]]),
+				default: Gs(() => [Ks(d, null, {
+					default: Gs(() => [Ks(s, { class: "absolute-center" }, {
+						default: Gs(() => [...t[5] ||= [qs(" Copyright © 2020 - 2026 ", -1)]]),
 						_: 1
 					})]),
 					_: 1
@@ -4488,22 +4516,22 @@ function Gs(e, t, n, r, i, a) {
 		_: 1
 	});
 }
-var Ks = /*#__PURE__*/ oo(Ls, [["render", Gs]]), qs = {
+var Zs = /*#__PURE__*/ fo(Hs, [["render", Xs]]), Qs = {
 	name: "app",
-	router: Is,
+	router: Vs,
 	data() {
 		return { left: !1 };
 	},
 	props: ["apiUrl", "readOnly"]
-}, Js = window.Vue.resolveComponent, Ys = window.Vue.createVNode, Xs = window.Vue.openBlock, Zs = window.Vue.createElementBlock;
-function Qs(e, t, n, r, i, a) {
-	let o = Js("router-view");
-	return Xs(), Zs("div", null, [Ys(o, {
+}, $s = window.Vue.resolveComponent, ec = window.Vue.createVNode, tc = window.Vue.openBlock, nc = window.Vue.createElementBlock;
+function rc(e, t, n, r, i, a) {
+	let o = $s("router-view");
+	return tc(), nc("div", null, [ec(o, {
 		"api-url": n.apiUrl,
 		"orchestra-ui-read-only": n.readOnly
 	}, null, 8, ["api-url", "orchestra-ui-read-only"])]);
 }
-var $s = /*#__PURE__*/ oo(qs, [["render", Qs]]), ec = { orchestra: {
+var ic = /*#__PURE__*/ fo(Qs, [["render", rc]]), ac = { orchestra: {
 	title: {
 		part1: "Exécutions du",
 		part2: "au"
@@ -4551,7 +4579,7 @@ var $s = /*#__PURE__*/ oo(qs, [["render", Qs]]), ec = { orchestra: {
 	noProcess: "Aucun process nommé",
 	submit: "Soumettre",
 	fieldCannotBeEmpty: "Ce champ ne peut pas être vide"
-} }, tc = { orchestra: {
+} }, oc = { orchestra: {
 	title: {
 		part1: "Executions from",
 		part2: "to"
@@ -4599,10 +4627,10 @@ var $s = /*#__PURE__*/ oo(qs, [["render", Qs]]), ec = { orchestra: {
 	noProcess: "No process named",
 	submit: "Submit",
 	fieldCannotBeEmpty: "This field can't be empty"
-} }, nc = { install: function(e, t) {
-	e.use(Is), e.component("vui-orchestra-standalone", Ks), e.component("vui-orchestra", $s), e.component("vui-orchestra-home", Fo), e.component("vui-orchestra-process", Os), VertigoUi.lang.enUS.vuiOrchestra = tc, VertigoUi.lang.fr.vuiOrchestra = ec;
+} }, sc = { install: function(e, t) {
+	e.use(Vs), e.component("vui-orchestra-standalone", Zs), e.component("vui-orchestra", ic), e.component("vui-orchestra-home", Bo), e.component("vui-orchestra-process", Ns), VertigoUi.lang.enUS.vuiOrchestra = oc, VertigoUi.lang.fr.vuiOrchestra = ac;
 } };
-window.VertigoOrchestraUi = nc;
-export { nc as default };
+window.VertigoOrchestraUi = sc;
+export { sc as default };
 
 //# sourceMappingURL=vertigo-orchestra-ui.es.js.map
