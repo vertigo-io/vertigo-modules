@@ -26,6 +26,13 @@ import java.time.temporal.ChronoUnit;
 
 import javax.inject.Inject;
 
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.DateUtil;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -353,6 +360,91 @@ public final class ExportManagerTest {
 			Assertions.assertEquals(LocalDateTime.of(2026, 12, 15, 10, 30, 0), sheet.getRange(1, 1).getValue());
 			Assertions.assertEquals(LocalDate.of(2015, 7, 2), sheet.getRange(2, 0).getValue());
 			Assertions.assertEquals(LocalDateTime.of(2026, 1, 5, 8, 5, 45, 123_000_000), sheet.getRange(2, 1).getValue());
+		}
+	}
+
+	/**
+	 * Test the content of an XLS export : the header row, a text, a number, a boolean, a date and a date-time.
+	 */
+	@Test
+	public void testExportHandlerXLSContent() throws IOException {
+		assertExcelContent(ExportFormat.XLS, "testContent.xls", true);
+	}
+
+	/**
+	 * Test the content of an XLSX export : the header row, a text, a number, a boolean, a date and a date-time.
+	 */
+	@Test
+	public void testExportHandlerXLSXContent() throws IOException {
+		assertExcelContent(ExportFormat.XLSX, "testContent.xlsx", false);
+	}
+
+	private void assertExcelContent(final ExportFormat exportFormat, final String fileName, final boolean dateTimeFormatted) throws IOException {
+		final var france = new Country()
+				.setId(1L)
+				.setName("France")
+				.setActive(true)
+				.setLocalDate(LocalDate.of(2018, 10, 15))
+				.setInstant(Instant.parse("2026-12-15T10:30:00Z"));
+		final var japan = new Country()
+				.setId(4L)
+				.setName("japan")
+				.setActive(false)
+				.setLocalDate(LocalDate.of(2015, 7, 2))
+				.setInstant(Instant.parse("2026-01-05T08:05:00Z"));
+		final var dtc = new DtList<>(Country.class);
+		dtc.add(france);
+		dtc.add(japan);
+
+		final var export = new ExportBuilder(exportFormat, OUTPUT_PATH + fileName)
+				.beginSheet(dtc, "countries")
+				.addField(CountryFields.name)
+				.addField(CountryFields.id)
+				.addField(CountryFields.active)
+				.addField(CountryFields.localDate)
+				.addField(CountryFields.instant)
+				.endSheet()
+				.build();
+		final var result = exportManager.createExportFile(export);
+
+		try (final InputStream inputStream = result.createInputStream();
+				final Workbook workbook = WorkbookFactory.create(inputStream)) {
+			Assertions.assertEquals(1, workbook.getNumberOfSheets());
+			Assertions.assertEquals("countries", workbook.getSheetName(0));
+			//header row : the labels of the fields, bold on a grey background
+			final Row headerRow = workbook.getSheetAt(0).getRow(0);
+			Assertions.assertEquals(5, headerRow.getLastCellNum());
+			Assertions.assertEquals("name", headerRow.getCell(0).getStringCellValue());
+			Assertions.assertEquals("id of the country", headerRow.getCell(1).getStringCellValue());
+			Assertions.assertEquals("instant", headerRow.getCell(4).getStringCellValue());
+			Assertions.assertTrue(workbook.getFontAt(headerRow.getCell(0).getCellStyle().getFontIndex()).getBold());
+			Assertions.assertEquals(IndexedColors.GREY_40_PERCENT.getIndex(), headerRow.getCell(0).getCellStyle().getFillForegroundColor());
+			//first row
+			final Row franceRow = workbook.getSheetAt(0).getRow(1);
+			Assertions.assertEquals(CellType.STRING, franceRow.getCell(0).getCellType());
+			Assertions.assertEquals("France", franceRow.getCell(0).getStringCellValue());
+			final Cell idCell = franceRow.getCell(1);
+			Assertions.assertEquals(CellType.NUMERIC, idCell.getCellType());
+			Assertions.assertEquals(1.0, idCell.getNumericCellValue());
+			Assertions.assertEquals("#,##0", idCell.getCellStyle().getDataFormatString());
+			Assertions.assertEquals("Oui", franceRow.getCell(2).getStringCellValue());
+			final Cell localDateCell = franceRow.getCell(3);
+			Assertions.assertEquals(CellType.NUMERIC, localDateCell.getCellType());
+			Assertions.assertTrue(DateUtil.isCellDateFormatted(localDateCell));
+			Assertions.assertEquals("m/d/yy", localDateCell.getCellStyle().getDataFormatString());
+			Assertions.assertEquals(LocalDateTime.of(2018, 10, 15, 0, 0), localDateCell.getLocalDateTimeCellValue());
+			final Cell instantCell = franceRow.getCell(4);
+			Assertions.assertEquals(CellType.NUMERIC, instantCell.getCellType());
+			Assertions.assertEquals(dateTimeFormatted, DateUtil.isCellDateFormatted(instantCell));
+			Assertions.assertEquals(LocalDateTime.of(2026, 12, 15, 10, 30), instantCell.getLocalDateTimeCellValue());
+			//second row
+			final Row japanRow = workbook.getSheetAt(0).getRow(2);
+			Assertions.assertEquals("japan", japanRow.getCell(0).getStringCellValue());
+			Assertions.assertEquals(4.0, japanRow.getCell(1).getNumericCellValue());
+			Assertions.assertEquals("Non", japanRow.getCell(2).getStringCellValue());
+			Assertions.assertEquals(LocalDateTime.of(2015, 7, 2, 0, 0), japanRow.getCell(3).getLocalDateTimeCellValue());
+			Assertions.assertEquals(LocalDateTime.of(2026, 1, 5, 8, 5), japanRow.getCell(4).getLocalDateTimeCellValue());
+			Assertions.assertNull(workbook.getSheetAt(0).getRow(3));
 		}
 	}
 

@@ -26,8 +26,12 @@ import javax.inject.Inject;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.lowagie.text.pdf.PdfReader;
+import com.lowagie.text.pdf.parser.PdfTextExtractor;
 
 import io.vertigo.commons.CommonsFeatures;
 import io.vertigo.core.lang.Assertion;
@@ -101,6 +105,18 @@ public final class XDocReportConverterManagerTest {
 		resultFile = converterManager.convert(inputFile, "PDF");
 
 		log("Docx2Pdf", resultFile);
+		//the pdf has the text of the docx
+		try (final InputStream in = resultFile.createInputStream()) {
+			final PdfReader pdfReader = new PdfReader(in);
+			try {
+				Assertions.assertTrue(pdfReader.getNumberOfPages() >= 1);
+				final String firstPageText = new PdfTextExtractor(pdfReader).getTextFromPage(1);
+				Assertions.assertTrue(firstPageText.contains("Mon titre"), firstPageText);
+				Assertions.assertTrue(firstPageText.contains("BITUM"), firstPageText);
+			} finally {
+				pdfReader.close();
+			}
+		}
 	}
 
 	private void log(final String methode, final VFile vFile) {

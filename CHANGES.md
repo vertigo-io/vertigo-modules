@@ -21,6 +21,7 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
 * [Quarto] ODS export : the day of a `LocalDate` cell is displayed on two digits (`2015-07-02`, was `2015-07-2`), from SODS 1.10.3 ; the values written are unchanged
 * Update libs
   - SODS 1.10.1 -> 1.10.3
+  - poi / poi-ooxml 5.5.1 -> 6.0.1
   - playwright 1.65.1 -> 1.65.2 (tests)
   - rest-assured 5.5.7 -> 7.0.0, with its JSON path engine json-path-gpath 7.0.0 (tests)
   - orchestra-ui : vue 3.5.46 -> 3.5.47, axios 1.21.1 -> 1.22.0, quasar 2.35.6 -> 2.36.0 (build only, the UI uses the Quasar of vertigo-ui), vite 8.3.8 -> 8.4.3
