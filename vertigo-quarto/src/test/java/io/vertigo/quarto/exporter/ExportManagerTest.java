@@ -368,7 +368,7 @@ public final class ExportManagerTest {
 	 */
 	@Test
 	public void testExportHandlerXLSContent() throws IOException {
-		assertExcelContent(ExportFormat.XLS, "testContent.xls", true);
+		assertExcelContent(ExportFormat.XLS, "testContent.xls");
 	}
 
 	/**
@@ -376,10 +376,10 @@ public final class ExportManagerTest {
 	 */
 	@Test
 	public void testExportHandlerXLSXContent() throws IOException {
-		assertExcelContent(ExportFormat.XLSX, "testContent.xlsx", false);
+		assertExcelContent(ExportFormat.XLSX, "testContent.xlsx");
 	}
 
-	private void assertExcelContent(final ExportFormat exportFormat, final String fileName, final boolean dateTimeFormatted) throws IOException {
+	private void assertExcelContent(final ExportFormat exportFormat, final String fileName) throws IOException {
 		final var france = new Country()
 				.setId(1L)
 				.setName("France")
@@ -435,7 +435,8 @@ public final class ExportManagerTest {
 			Assertions.assertEquals(LocalDateTime.of(2018, 10, 15, 0, 0), localDateCell.getLocalDateTimeCellValue());
 			final Cell instantCell = franceRow.getCell(4);
 			Assertions.assertEquals(CellType.NUMERIC, instantCell.getCellType());
-			Assertions.assertEquals(dateTimeFormatted, DateUtil.isCellDateFormatted(instantCell));
+			Assertions.assertTrue(DateUtil.isCellDateFormatted(instantCell));
+			Assertions.assertEquals("m/d/yy h:mm", instantCell.getCellStyle().getDataFormatString());
 			Assertions.assertEquals(LocalDateTime.of(2026, 12, 15, 10, 30), instantCell.getLocalDateTimeCellValue());
 			//second row
 			final Row japanRow = workbook.getSheetAt(0).getRow(2);
@@ -444,6 +445,7 @@ public final class ExportManagerTest {
 			Assertions.assertEquals("Non", japanRow.getCell(2).getStringCellValue());
 			Assertions.assertEquals(LocalDateTime.of(2015, 7, 2, 0, 0), japanRow.getCell(3).getLocalDateTimeCellValue());
 			Assertions.assertEquals(LocalDateTime.of(2026, 1, 5, 8, 5), japanRow.getCell(4).getLocalDateTimeCellValue());
+			Assertions.assertEquals("m/d/yy h:mm", japanRow.getCell(4).getCellStyle().getDataFormatString());
 			Assertions.assertNull(workbook.getSheetAt(0).getRow(3));
 		}
 	}

@@ -19,6 +19,7 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
 * [All] Fix typos in the messages and labels (French accents and agreements, English wording, French labels of EasyForms not translated), the last ISO-8859-1 bundles are in UTF-8, the Orchestra UI bundle rebuilt ; **[Social] the key `TEMPO_MAIL_ADRESS_MAIL_INVALID` of the mail messages is renamed `TEMPO_MAIL_ADDRESS_MAIL_INVALID`**
 * [EasyForms] Generated mermaid page : the diagram of the package is drawn again (a package name has dots, template of vertigo-studio)
 * [Quarto] ODS export : the day of a `LocalDate` cell is displayed on two digits (`2015-07-02`, was `2015-07-2`), from SODS 1.10.3 ; the values written are unchanged
+* [Quarto] XLSX export : an `Instant` cell has a date-time style (`m/d/yy h:mm`), as in XLS (it was displayed as a number)
 * Update libs
   - SODS 1.10.1 -> 1.10.3
   - poi / poi-ooxml 5.5.1 -> 6.0.1
