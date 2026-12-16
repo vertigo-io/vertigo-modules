@@ -1,4 +1,3 @@
-import Vue from "vue";
 import { createRouter, createWebHashHistory } from 'vue-router'
 import VuOHome from "../views/VuOHome.vue";
 import VuOProcess from "../views/VuOProcess.vue";

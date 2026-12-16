@@ -12,7 +12,7 @@
     "axios": "^1.18.1",
     "core-js": "^3.44.0",
     "vue": "^3.5.39",
-    "vue-router": "^4.5.1"
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.7",
