@@ -7,7 +7,7 @@ create DtDefinition DtOExecutionSummary {
 	field lastExecutionTime		   	{domain : DoOTimestamp, label :"Dernière exécution le", cardinality: "?",},
 	field nextExecutionTime 	  	{domain : DoOTimestamp, label :"Prochaine exécution le", cardinality: "?",},
 	field errorsCount   			{domain : DoONombre, label :"Nombre en erreur", cardinality: "?",},
-	field misfiredCount   			{domain : DoONombre, label :"Nombre non executés", cardinality: "?",},
+	field misfiredCount   			{domain : DoONombre, label :"Nombre non exécutés", cardinality: "?",},
 	field successfulCount   		{domain : DoONombre, label :"Nombre en succès", cardinality: "?",},
 	field runningCount   			{domain : DoONombre, label :"Nombre en cours", cardinality: "?",},
 	field averageExecutionTime   	{domain : DoONombre, label :"Durée moyenne d'exécution", cardinality: "?",},

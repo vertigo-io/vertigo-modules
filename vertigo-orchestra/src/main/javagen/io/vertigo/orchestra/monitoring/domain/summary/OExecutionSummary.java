@@ -158,17 +158,17 @@ public final class OExecutionSummary implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Nombre non executés'.
+	 * Récupère la valeur de la propriété 'Nombre non exécutés'.
 	 * @return Integer misfiredCount
 	 */
-	@Field(smartType = "STyONombre", label = "Nombre non executés")
+	@Field(smartType = "STyONombre", label = "Nombre non exécutés")
 	public Integer getMisfiredCount() {
 		return misfiredCount;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Nombre non executés'.
+	 * Définit la valeur de la propriété 'Nombre non exécutés'.
 	 * @param misfiredCount Integer
 	 */
 	public void setMisfiredCount(final Integer misfiredCount) {

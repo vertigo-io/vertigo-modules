@@ -136,17 +136,17 @@ public final class AgendaDisplayRange implements DataObject {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Nombre de jour affichés'.
+	 * Récupère la valeur de la propriété 'Nombre de jours affichés'.
 	 * @return Integer showDays
 	 */
-	@Field(smartType = "STyPNombre", label = "Nombre de jour affichés")
+	@Field(smartType = "STyPNombre", label = "Nombre de jours affichés")
 	public Integer getShowDays() {
 		return showDays;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Nombre de jour affichés'.
+	 * Définit la valeur de la propriété 'Nombre de jours affichés'.
 	 * @param showDays Integer
 	 */
 	public void setShowDays(final Integer showDays) {

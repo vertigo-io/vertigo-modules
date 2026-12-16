@@ -107,7 +107,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 	 * Enumération des champs de OActivityExecution.
 	 */
 	public enum OActivityExecutionFields implements DataFieldName<io.vertigo.orchestra.domain.execution.OActivityExecution> {
-		/** Propriété 'Id de l'execution d'un processus'. */
+		/** Propriété 'Id de l'exécution d'un processus'. */
 		aceId,
 		/** Propriété 'Date de création'. */
 		creationTime,
@@ -115,7 +115,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		beginTime,
 		/** Propriété 'Date de fin'. */
 		endTime,
-		/** Propriété 'Implémentation effective de l'execution'. */
+		/** Propriété 'Implémentation effective de l'exécution'. */
 		engine,
 		/** Propriété 'Token d'identification'. */
 		token,
@@ -170,7 +170,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 	 * Enumération des champs de OActivityWorkspace.
 	 */
 	public enum OActivityWorkspaceFields implements DataFieldName<io.vertigo.orchestra.domain.execution.OActivityWorkspace> {
-		/** Propriété 'Id de l'execution d'un processus'. */
+		/** Propriété 'Id de l'exécution d'un processus'. */
 		acwId,
 		/** Propriété 'Workspace in/out'. */
 		isIn,
@@ -204,7 +204,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		nextExecutionTime,
 		/** Propriété 'Nombre en erreur'. */
 		errorsCount,
-		/** Propriété 'Nombre non executés'. */
+		/** Propriété 'Nombre non exécutés'. */
 		misfiredCount,
 		/** Propriété 'Nombre en succès'. */
 		successfulCount,
@@ -236,7 +236,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		name,
 		/** Propriété 'Libellé du processus'. */
 		label,
-		/** Propriété 'Expression récurrence du processus'. */
+		/** Propriété 'Expression de récurrence du processus'. */
 		cronExpression,
 		/** Propriété 'Paramètres initiaux sous forme de JSON'. */
 		initialParams,
@@ -248,7 +248,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		active,
 		/** Propriété 'Temps de validité d'une planification'. */
 		rescuePeriod,
-		/** Propriété 'Meta-données du processus'. */
+		/** Propriété 'Métadonnées du processus'. */
 		metadatas,
 		/** Propriété 'Doit être mise à jour lors du démarrage'. */
 		needUpdate,
@@ -261,13 +261,13 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 	 * Enumération des champs de OProcessExecution.
 	 */
 	public enum OProcessExecutionFields implements DataFieldName<io.vertigo.orchestra.domain.execution.OProcessExecution> {
-		/** Propriété 'Id de l'execution d'un processus'. */
+		/** Propriété 'Id de l'exécution d'un processus'. */
 		preId,
 		/** Propriété 'Date de début'. */
 		beginTime,
 		/** Propriété 'Date de fin'. */
 		endTime,
-		/** Propriété 'Implémentation effective de l'execution'. */
+		/** Propriété 'Implémentation effective de l'exécution'. */
 		engine,
 		/** Propriété 'Pris en charge'. */
 		checked,
@@ -311,7 +311,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 	public enum OProcessPlanificationFields implements DataFieldName<io.vertigo.orchestra.domain.planification.OProcessPlanification> {
 		/** Propriété 'Id Planification'. */
 		prpId,
-		/** Propriété 'Date d'execution prévue'. */
+		/** Propriété 'Date d'exécution prévue'. */
 		expectedTime,
 		/** Propriété 'Paramètres initiaux sous forme de JSON'. */
 		initialParams,
@@ -341,7 +341,7 @@ public final class DtDefinitions implements Iterable<Class<?>> {
 		name,
 		/** Propriété 'Libellé du processus'. */
 		label,
-		/** Propriété 'Expression récurrence du processus'. */
+		/** Propriété 'Expression de récurrence du processus'. */
 		cronExpression,
 		/** Propriété 'Paramètres initiaux sous forme de JSON'. */
 		initialParams,

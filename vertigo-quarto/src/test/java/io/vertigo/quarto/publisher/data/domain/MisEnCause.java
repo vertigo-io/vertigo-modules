@@ -31,9 +31,9 @@ public final class MisEnCause implements DataObject {
 	private Boolean siHomme;
 	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Nom")
 	private String nom;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Prenom")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyString", label = "Prénom")
 	private String prenom;
-	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyDtAddress", cardinality = Cardinality.MANY, label = "Addresses connues")
+	@io.vertigo.datamodel.data.stereotype.Field(smartType = "STyDtAddress", cardinality = Cardinality.MANY, label = "Adresses connues")
 	private io.vertigo.datamodel.data.model.DtList<io.vertigo.quarto.publisher.data.domain.Address> adressesConnues;
 
 	/**
@@ -74,7 +74,7 @@ public final class MisEnCause implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Prenom'.
+	 * Récupère la valeur de la propriété 'Prénom'.
 	 * @return String prenom
 	 */
 	public final String getPrenom() {
@@ -83,7 +83,7 @@ public final class MisEnCause implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Prenom'.
+	 * Définit la valeur de la propriété 'Prénom'.
 	 * @param prenom String
 	 */
 	public final void setPrenom(final String prenom) {
@@ -92,7 +92,7 @@ public final class MisEnCause implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Addresses connues'.
+	 * Récupère la valeur de la propriété 'Adresses connues'.
 	 * @return DtList<io.vertigo.publisher.mock.Address> adressesConnues
 	 */
 	public final io.vertigo.datamodel.data.model.DtList<io.vertigo.quarto.publisher.data.domain.Address> getAdressesConnues() {
@@ -101,7 +101,7 @@ public final class MisEnCause implements DataObject {
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Addresses connues'.
+	 * Définit la valeur de la propriété 'Adresses connues'.
 	 * @param adressesConnues DtList<io.vertigo.publisher.mock.Address>
 	 */
 	public final void setAdressesConnues(final io.vertigo.datamodel.data.model.DtList<io.vertigo.quarto.publisher.data.domain.Address> adressesConnues) {

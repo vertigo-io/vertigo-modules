@@ -39,27 +39,38 @@ import io.vertigo.core.lang.BasicTypeAdapter;
 import io.vertigo.core.lang.json.CoreJsonAdapters;
 import io.vertigo.core.lang.json.UTCDateUtil;
 import io.vertigo.datastore.filestore.model.FileInfoURI;
+import io.vertigo.datastore.filestore.model.FileInfoURIUrnAdapter;
 import io.vertigo.easyforms.runner.model.template.AbstractEasyFormsTemplateItem;
 import io.vertigo.easyforms.runner.model.template.EasyFormsData;
 
-public final class EasyFormsJsonAdapter<C> implements BasicTypeAdapter<C, String> {
+public class EasyFormsJsonAdapter<C> implements BasicTypeAdapter<C, String> {
 
-	static {
-		GSON = CoreJsonAdapters.addCoreGsonConfig(new GsonBuilder(), false)
+	private final BasicTypeAdapter<FileInfoURI, String> fileInfoURIAdapter;
+	private final Gson gson;
+
+	/** Adapter of the stored form data : a file is written and read by its stored reference (URN). */
+	public EasyFormsJsonAdapter() {
+		this(new FileInfoURIUrnAdapter());
+	}
+
+	/**
+	 * @param fileInfoURIAdapter how a file reference is written and read : its stored reference for the stored data, its protected reference for the data exchanged with the browser
+	 */
+	protected EasyFormsJsonAdapter(final BasicTypeAdapter<FileInfoURI, String> fileInfoURIAdapter) {
+		this.fileInfoURIAdapter = fileInfoURIAdapter;
+		gson = CoreJsonAdapters.addCoreGsonConfig(new GsonBuilder(), false)
 				.setObjectToNumberStrategy(ToNumberPolicy.LONG_OR_DOUBLE) // later, integer formatter don't support conversion to double
 				.registerTypeAdapter(AbstractEasyFormsTemplateItem.class, new AbstractEasyFormsTemplateItem.GsonDeserializer())
-				.registerTypeAdapter(FileInfoURI.class, new FileInfoURIAdapter())
+				.registerTypeAdapter(FileInfoURI.class, new FileInfoURITypeAdapter(fileInfoURIAdapter))
 				.registerTypeAdapter(Date.class, new UTCDateAdapter())
 				.registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
 				.registerTypeAdapter(ZonedDateTime.class, new ZonedDateTimeAdapter())
 				.registerTypeAdapter(Instant.class, new InstantAdapter())
-
 				.create();
 	}
-	private static final Gson GSON;
 
 	@Override
-	public C toJava(final String formAsString, final Class<C> type) {
+	public final C toJava(final String formAsString, final Class<C> type) {
 		if (formAsString == null) {
 			return null;
 		}
@@ -73,9 +84,9 @@ public final class EasyFormsJsonAdapter<C> implements BasicTypeAdapter<C, String
 					.replace("\\\"", "\"")
 					.replace("\\\\", "\\")
 					.replace("\\n", "\n");
-			result = GSON.fromJson(resolvedJson, type);
+			result = gson.fromJson(resolvedJson, type);
 		} else {
-			result = GSON.fromJson(formAsString, type);
+			result = gson.fromJson(formAsString, type);
 		}
 
 		if (result instanceof final EasyFormsData data) {
@@ -119,7 +130,8 @@ public final class EasyFormsJsonAdapter<C> implements BasicTypeAdapter<C, String
 		final String key = (String) entry.getOrDefault("_type", entry.get("type"));
 		switch (key) {
 			case "FILE":
-				return FileInfoURI.fromURN(String.valueOf(entry.get("urn")));
+				final Object urn = entry.get("urn");
+				return urn != null ? fileInfoURIAdapter.toJava(String.valueOf(urn), FileInfoURI.class) : null;
 			case "DATE":
 				return UTCDateUtil.parse((String) entry.get("value"));
 			case "LOCAL_DATE":
@@ -134,19 +146,25 @@ public final class EasyFormsJsonAdapter<C> implements BasicTypeAdapter<C, String
 	}
 
 	@Override
-	public String toBasic(final C form) {
+	public final String toBasic(final C form) {
 		if (form == null) {
 			return null;
 		}
-		return GSON.toJson(form);
+		return gson.toJson(form);
 	}
 
 	@Override
-	public BasicType getBasicType() {
+	public final BasicType getBasicType() {
 		return BasicType.String;
 	}
 
-	private static class FileInfoURIAdapter extends TypeAdapter<FileInfoURI> {
+	private static final class FileInfoURITypeAdapter extends TypeAdapter<FileInfoURI> {
+
+		private final BasicTypeAdapter<FileInfoURI, String> fileInfoURIAdapter;
+
+		FileInfoURITypeAdapter(final BasicTypeAdapter<FileInfoURI, String> fileInfoURIAdapter) {
+			this.fileInfoURIAdapter = fileInfoURIAdapter;
+		}
 
 		@Override
 		public void write(final JsonWriter out, final FileInfoURI value) throws IOException {
@@ -154,7 +172,7 @@ public final class EasyFormsJsonAdapter<C> implements BasicTypeAdapter<C, String
 					.name("_type")
 					.value("FILE")
 					.name("urn")
-					.value(value.toURN())
+					.value(fileInfoURIAdapter.toBasic(value))
 					.endObject();
 		}
 

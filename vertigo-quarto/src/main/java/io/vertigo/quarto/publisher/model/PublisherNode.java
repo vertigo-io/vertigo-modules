@@ -156,7 +156,7 @@ public final class PublisherNode implements Serializable {
 			node = getNode(nodeName);
 		} catch (final NullPointerException e) {//on catch juste pour reformuler l'erreur
 			if (e.getMessage().contains("est obligatoire")) {
-				final String msg = "L'objet {0} utilisé pour le champs {1} est null. Dans votre modèle vous devez tester l'existance de cet objet.";
+				final String msg = "L'objet {0} utilisé pour le champ {1} est null. Dans votre modèle vous devez tester l'existence de cet objet.";
 				throw new NullPointerException(StringUtil.format(msg, nodeName, fieldPath));
 			}
 			throw e;

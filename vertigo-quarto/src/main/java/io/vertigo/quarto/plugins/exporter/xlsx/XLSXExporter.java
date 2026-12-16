@@ -214,6 +214,14 @@ public class XLSXExporter {
 		oddXssfStyleCache.put(BasicType.LocalDate, oddDateCellStyle);
 		evenXssfStyleCache.put(BasicType.LocalDate, evenDateCellStyle);
 
+		// Instant
+		final var oddDateTimeCellStyle = createRowCellStyle(workbook, true);
+		final var evenDateTimeCellStyle = createRowCellStyle(workbook, true);
+		oddDateTimeCellStyle.setDataFormat(df.getFormat("m/d/yy h:mm"));
+		evenDateTimeCellStyle.setDataFormat(df.getFormat("m/d/yy h:mm"));
+		oddXssfStyleCache.put(BasicType.Instant, oddDateTimeCellStyle);
+		evenXssfStyleCache.put(BasicType.Instant, evenDateTimeCellStyle);
+
 	}
 
 	private void exportList(final ExportSheet parameters, final XSSFWorkbook workbook, final XSSFSheet sheet, final Map<Integer, Double> maxWidthPerColumn) {

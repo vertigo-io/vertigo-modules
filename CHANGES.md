@@ -8,6 +8,32 @@ Running 5.0.0
 more to come :)
 
 
+Running 4.6.0-SNAPSHOT - 2027-XX-XX
+----------------------
+[Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-450-to-460)
+
+* [EasyForms] Stricter checks of the files of a form answer
+* [EasyForms] Fix the designer : a new form and a form saved without section open (they failed) ; a section can't be added to a form without section, the designer says so
+* [EasyForms] README : the prerequisites of the integration
+* [EasyForms] UI tests (Playwright) on a demo of forms, run on demand (`EASYFORMS_UI_TEST_JDBC_URL`), with a `main` to start the demo by hand
+* [All] Fix typos in the messages and labels (French accents and agreements, English wording, French labels of EasyForms not translated), the last ISO-8859-1 bundles are in UTF-8, the Orchestra UI bundle rebuilt ; **[Social] the key `TEMPO_MAIL_ADRESS_MAIL_INVALID` of the mail messages is renamed `TEMPO_MAIL_ADDRESS_MAIL_INVALID`**
+* [EasyForms] Generated mermaid page : the diagram of the package is drawn again (a package name has dots, template of vertigo-studio)
+* [Quarto] ODS export : the day of a `LocalDate` cell is displayed on two digits (`2015-07-02`, was `2015-07-2`), from SODS 1.10.3 ; the values written are unchanged
+* [Quarto] XLSX export : an `Instant` cell has a date-time style (`m/d/yy h:mm`), as in XLS (it was displayed as a number)
+* Update libs
+  - SODS 1.10.1 -> 1.10.3
+  - poi / poi-ooxml 5.5.1 -> 6.0.1
+  - playwright 1.65.1 -> 1.65.2 (tests)
+  - rest-assured 5.5.7 -> 7.0.0, with its JSON path engine json-path-gpath 7.0.0 (tests)
+  - orchestra-ui : vue 3.5.46 -> 3.5.47, axios 1.21.1 -> 1.22.0, quasar 2.35.6 -> 2.36.0 (build only, the UI uses the Quasar of vertigo-ui), vite 8.3.8 -> 8.4.3
+  - orchestra-ui : vitest / @vitest/coverage-v8 4.1.12 -> 5.1.2, jsdom 29.1.1 -> 31.3.0 (tests)
+  - orchestra-ui : vue-router 4.6.5 -> 5.7.1
+  - dashboard (libraries loaded by its pages from public CDNs) : jQuery 3.2.1 -> 3.8.0, Bootstrap 4.0.0-beta -> 4.6.2, popper.js 1.11.0 -> 1.16.1, DataTables 1.10.16 -> 1.13.11, Chart.js 2.7.0 -> 2.9.4, d3-color 1.0.3 -> 1.4.1, d3-interpolate 1.1.5 -> 1.4.0
+  - generated mermaid pages (easyforms, planning) : bulma 0.9.1 -> 0.9.4, d3 6.2.0 -> 6.7.0, mermaid 10 -> 11.17.2, vue 2 -> 3.5.47
+
+more to come :)
+
+
 Release 4.5.0 - 2026/11/24
 ----------------------
 [Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-441-to-450)

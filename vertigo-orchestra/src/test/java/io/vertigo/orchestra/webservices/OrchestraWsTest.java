@@ -22,7 +22,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.http.HttpStatus;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -38,6 +37,7 @@ import io.vertigo.orchestra.definitions.OrchestraDefinitionManager;
 import io.vertigo.orchestra.definitions.ProcessDefinition;
 import io.vertigo.orchestra.services.OrchestraServices;
 import io.vertigo.orchestra.services.execution.engine.EmptyActivityEngine;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Test des WS Orchestra
@@ -99,7 +99,7 @@ public class OrchestraWsTest {
 				.all()
 				.body("definitionId", Matchers.equalTo("ProTestBasic"))
 				.body("activities", Matchers.hasSize(1))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.when()
 				.get("/orchestra/definitions/ProTestBasic");
 	}
@@ -116,7 +116,7 @@ public class OrchestraWsTest {
 				.log()
 				.all()
 				.body("size()", Matchers.is(2))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.when()
 				.post("/orchestra/definitions/_search");
 	}

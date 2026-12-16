@@ -155,10 +155,10 @@ public final class EasyFormsFieldTypeUi implements DataObject {
 	
 	/**
 	 * Champ : COMPUTED.
-	 * Récupère la valeur de la propriété calculée 'Have configuration'.
+	 * Récupère la valeur de la propriété calculée 'Has configuration'.
 	 * @return Boolean hasTemplate
 	 */
-	@Field(smartType = "STyEfBoolean", type = "COMPUTED", persistent = false, label = "Have configuration")
+	@Field(smartType = "STyEfBoolean", type = "COMPUTED", persistent = false, label = "Has configuration")
 	public Boolean getHasTemplate() {
 		return getParamTemplate() != null;
 	}

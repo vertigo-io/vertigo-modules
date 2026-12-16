@@ -62,7 +62,7 @@ var timeRendererSeconds = function ( data, type, row ) {
 }
 
 
-/** Conversion de données servers List<date, Map<NomMetric, value>> en données DataTable.*/
+/** Conversion de données serveur List<date, Map<NomMetric, value>> en données DataTable.*/
 function toDataTableDatas(datas, metrics) {
 	var newDatas = new Array();
 	if (datas) {

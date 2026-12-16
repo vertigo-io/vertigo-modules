@@ -13,7 +13,7 @@ create DtDefinition DtEasyFormsFieldTypeUi {
     field uiComponentName 	{domain: DoEfLabel 				label:"UI component name" }
     field uiParameters 		{domain: DoEfFormData			label:"UI parameters" }
     field paramTemplate 	{domain: DoEfFormTemplate 		label:"UI configuration template" }
-    computed hasTemplate	{domain: DoEfBoolean			label:"Have configuration"
+    computed hasTemplate	{domain: DoEfBoolean			label:"Has configuration"
     						 expression: "return getParamTemplate() != null;"
     }
     sortField: "name"

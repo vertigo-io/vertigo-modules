@@ -140,7 +140,7 @@ final class ODTCleanerUtil {
 		//Si la balise fermante n'est pas présent dans la pile des balises déjà ouvertes, c'est qu'elle a disparu lors de la fusion,
 		//on retire alors la balise fermante (corrige le nullPointer lors des pop() ).
 		if (!pileBalise.contains(currentFermante.toString())) {
-			LOGGER.warn(StringUtil.format("La balise fermante </{0}> n'est plus ouverte dans le document généré, elle est retiré du document.", currentFermante));
+			LOGGER.warn(StringUtil.format("La balise fermante </{0}> n'est plus ouverte dans le document généré, elle est retirée du document.", currentFermante));
 		} else {
 			String lastBalise = pileBalise.pop();
 			//Tant que la balise fermante ne correspond pas à la

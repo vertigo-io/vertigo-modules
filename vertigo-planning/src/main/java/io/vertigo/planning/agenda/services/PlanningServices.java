@@ -149,7 +149,7 @@ public class PlanningServices implements Component {
 		final var dureePlageMinute = creationPlageHoraireForm.getMinutesFin() - creationPlageHoraireForm.getMinutesDebut();
 		if (dureePlageMinute <= 0) {
 			uiErrorBuilder.addError(creationPlageHoraireForm, CreationPlageHoraireFormFields.minutesFin,
-					LocaleMessageText.of("L'heure de fin de la plage horaire doit être postérieur à l'heure de début"));
+					LocaleMessageText.of("L'heure de fin de la plage horaire doit être postérieure à l'heure de début"));
 		} else if (dureePlageMinute < planningServicesConfig.getCreateMinDureePlageMinute()) {
 			uiErrorBuilder.addError(creationPlageHoraireForm, CreationPlageHoraireFormFields.minutesDebut,
 					LocaleMessageText.of("La plage horaire doit avoir une durée d'au moins {0} minutes", planningServicesConfig.getCreateMinDureePlageMinute()));
@@ -245,10 +245,10 @@ public class PlanningServices implements Component {
 		//security filter
 		final var uiErrorBuilder = new UiErrorBuilder();
 		uiErrorBuilder.checkFieldDateAfterOrEquals(duplicationSemaineForm, DuplicationSemaineFormFields.dateLocaleFromDebut, DuplicationSemaineFormFields.dateLocaleFromFin,
-				LocaleMessageText.of("La date de fin de la selection à copier doit être postérieur à la date de début"));
+				LocaleMessageText.of("La date de fin de la sélection à copier doit être postérieure à la date de début"));
 
 		uiErrorBuilder.checkFieldDateAfterOrEquals(duplicationSemaineForm, DuplicationSemaineFormFields.dateLocaleToDebut, DuplicationSemaineFormFields.dateLocaleToFin,
-				LocaleMessageText.of("La date de fin de la plage de copie doit être postérieur à la date de début"));
+				LocaleMessageText.of("La date de fin de la plage de copie doit être postérieure à la date de début"));
 
 		final var dureeDuplicationJours = ChronoUnit.DAYS.between(duplicationSemaineForm.getDateLocaleToDebut(), duplicationSemaineForm.getDateLocaleToFin());
 		if (dureeDuplicationJours > planningServicesConfig.getDuplicateMaxDaysPeriode()) {
@@ -787,7 +787,7 @@ public class PlanningServices implements Component {
 		final var dureeJours = ChronoUnit.DAYS.between(publicationTrancheHoraireForm.getDateLocaleDebut(), publicationTrancheHoraireForm.getDateLocaleFin());
 		if (dureeJours < 0) {//inferieur strictement
 			uiErrorBuilder.addError(publicationTrancheHoraireForm, PublicationTrancheHoraireFormFields.dateLocaleFin,
-					LocaleMessageText.of("La date de fin de la selection doit être postérieur à la date de début"));
+					LocaleMessageText.of("La date de fin de la sélection doit être postérieure à la date de début"));
 		} else if (dureeJours > planningServicesConfig.getPublishMaxDaysPeriode()) {
 			uiErrorBuilder.addError(publicationTrancheHoraireForm, PublicationTrancheHoraireFormFields.dateLocaleFin,
 					LocaleMessageText.of("Vous ne pouvez pas publier plus de {0} à la fois", getDaysLimitLabel(planningServicesConfig.getPublishMaxDaysPeriode(), true)));

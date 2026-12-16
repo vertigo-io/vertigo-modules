@@ -108,17 +108,17 @@ public final class OActivityExecution implements Entity {
 	
 	/**
 	 * Champ : ID.
-	 * Récupère la valeur de la propriété 'Id de l'execution d'un processus'.
+	 * Récupère la valeur de la propriété 'Id de l'exécution d'un processus'.
 	 * @return Long aceId <b>Obligatoire</b>
 	 */
-	@Field(smartType = "STyOIdentifiant", type = "ID", cardinality = io.vertigo.core.lang.Cardinality.ONE, label = "Id de l'execution d'un processus")
+	@Field(smartType = "STyOIdentifiant", type = "ID", cardinality = io.vertigo.core.lang.Cardinality.ONE, label = "Id de l'exécution d'un processus")
 	public Long getAceId() {
 		return aceId;
 	}
 
 	/**
 	 * Champ : ID.
-	 * Définit la valeur de la propriété 'Id de l'execution d'un processus'.
+	 * Définit la valeur de la propriété 'Id de l'exécution d'un processus'.
 	 * @param aceId Long <b>Obligatoire</b>
 	 */
 	public void setAceId(final Long aceId) {
@@ -184,17 +184,17 @@ public final class OActivityExecution implements Entity {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Implémentation effective de l'execution'.
+	 * Récupère la valeur de la propriété 'Implémentation effective de l'exécution'.
 	 * @return String engine
 	 */
-	@Field(smartType = "STyOClasse", label = "Implémentation effective de l'execution")
+	@Field(smartType = "STyOClasse", label = "Implémentation effective de l'exécution")
 	public String getEngine() {
 		return engine;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Implémentation effective de l'execution'.
+	 * Définit la valeur de la propriété 'Implémentation effective de l'exécution'.
 	 * @param engine String
 	 */
 	public void setEngine(final String engine) {

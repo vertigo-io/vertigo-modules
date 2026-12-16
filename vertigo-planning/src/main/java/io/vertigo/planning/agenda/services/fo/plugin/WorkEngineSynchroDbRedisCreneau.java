@@ -52,7 +52,7 @@ public class WorkEngineSynchroDbRedisCreneau implements WorkEngine<List<String>,
 		final Map<Long, String> agendaNames = new HashMap<>();
 		for (final var idTodo : idsTodo) {
 			final String[] idSplit = idTodo.split("->");
-			final UID<Agenda> agendaUid = UID.of(idSplit[0]);
+			final UID<Agenda> agendaUid = UID.fromURN(idSplit[0], Agenda.class);
 			final String agendaName = idSplit[1];
 			agendaNames.put(agendaUid.getId(), agendaName);
 		}

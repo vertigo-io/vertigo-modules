@@ -65,7 +65,7 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	fldEasyFormsFieldTypeUi$paramTemplate,
 	/**
-	 * Have configuration.
+	 * Has configuration.
 	 */
 	fldEasyFormsFieldTypeUi$hasTemplate,
 

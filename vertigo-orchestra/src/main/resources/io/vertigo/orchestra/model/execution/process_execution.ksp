@@ -2,10 +2,10 @@ package io.vertigo.orchestra.domain.execution
 
 create DtDefinition DtOProcessExecution {
 	storeName : "orchestra"
-	id preId			{domain : DoOIdentifiant, label :"Id de l'execution d'un processus", }
+	id preId			{domain : DoOIdentifiant, label :"Id de l'exécution d'un processus", }
 	field beginTime   	{domain : DoOTimestamp, label :"Date de début", cardinality: "1",}
 	field endTime   	{domain : DoOTimestamp, label :"Date de fin", cardinality: "?",}
-	field engine   	{domain : DoOClasse, label :"Implémentation effective de l'execution", cardinality: "?",}
+	field engine   	{domain : DoOClasse, label :"Implémentation effective de l'exécution", cardinality: "?",}
 	field checked				{domain : DoOBooleen, label :"Pris en charge", cardinality: "?",}
 	field checkingDate			{domain : DoOTimestamp, label :"Date de prise en charge", cardinality: "?",}
 	field checkingComment		{domain : DoOText, label :"Commentaire", cardinality: "?",}

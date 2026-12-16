@@ -28,6 +28,7 @@ import javax.inject.Inject;
 
 import io.vertigo.commons.transaction.Transactional;
 import io.vertigo.core.lang.Assertion;
+import io.vertigo.core.lang.VUserException;
 import io.vertigo.core.locale.LocaleMessageText;
 import io.vertigo.core.node.Node;
 import io.vertigo.core.node.component.Component;
@@ -141,6 +142,10 @@ public class EasyFormsDesignerServices implements Component {
 				.isNotNull(additionalContext)
 				.isNotNull(uiMessageStack);
 		//---
+		if (editIndex == -1 && !easyFormsTemplate.useSections()) {
+			// a form without section : its only section has no code
+			throw new VUserException(Resources.EfDesignerNoSectionInFormWithoutSection);
+		}
 		final UiErrorBuilder errorBuilder = new UiErrorBuilder();
 
 		if (FORM_INTERNAL_CTX_NAME.equalsIgnoreCase(sectionEdit.getCode())) {

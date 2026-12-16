@@ -18,7 +18,7 @@
 package io.vertigo.easyforms.runner.model.template;
 
 import java.io.Serializable;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 public final class EasyFormsTemplate implements Serializable {
@@ -27,8 +27,15 @@ public final class EasyFormsTemplate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * For the json engine : an empty list is not written, the sections of a form without any are then an empty list.
+	 */
+	private EasyFormsTemplate() {
+		sections = new ArrayList<>();
+	}
+
 	public EasyFormsTemplate(final List<EasyFormsTemplateSection> sections) {
-		this.sections = Collections.unmodifiableList(sections);
+		this.sections = new ArrayList<>(sections); // changed by the designer, as when read from json
 	}
 
 	public List<EasyFormsTemplateSection> getSections() {

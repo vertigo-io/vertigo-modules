@@ -23,7 +23,6 @@ import java.util.Set;
 
 import javax.inject.Inject;
 
-import org.apache.http.HttpStatus;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -45,6 +44,7 @@ import io.vertigo.social.MyNodeConfig;
 import io.vertigo.social.data.MockIdentities;
 import io.vertigo.social.notification.Notification;
 import io.vertigo.social.notification.NotificationManager;
+import jakarta.servlet.http.HttpServletResponse;
 import redis.clients.jedis.UnifiedJedis;
 
 public final class NotificationWebServicesTest {
@@ -122,7 +122,7 @@ public final class NotificationWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.greaterThanOrEqualTo(1))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/api/messages");
@@ -143,14 +143,14 @@ public final class NotificationWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.equalTo(1))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/api/messages");
 
 		RestAssured.given().filter(sessionFilter)
 				.expect()
-				.statusCode(HttpStatus.SC_NO_CONTENT)
+				.statusCode(HttpServletResponse.SC_NO_CONTENT)
 				.log().ifError()
 				.when()
 				.delete("/x/notifications/api/messages/" + notification.uuid().toString());
@@ -158,7 +158,7 @@ public final class NotificationWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.equalTo(0))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/api/messages");
@@ -188,7 +188,7 @@ public final class NotificationWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.equalTo(2))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/api/messages");
@@ -200,7 +200,7 @@ public final class NotificationWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.body(notificationUuids)
 				.expect()
-				.statusCode(HttpStatus.SC_NO_CONTENT)
+				.statusCode(HttpServletResponse.SC_NO_CONTENT)
 				.log().ifError()
 				.when()
 				.delete("/x/notifications/api/messages");
@@ -208,7 +208,7 @@ public final class NotificationWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.equalTo(0))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/api/messages");
@@ -219,7 +219,7 @@ public final class NotificationWebServicesTest {
 	public void testGetStatus() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/infos/status");
@@ -229,7 +229,7 @@ public final class NotificationWebServicesTest {
 	public void testGetStats() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/infos/stats");
@@ -239,7 +239,7 @@ public final class NotificationWebServicesTest {
 	public void testGetConfig() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/infos/config");
@@ -249,7 +249,7 @@ public final class NotificationWebServicesTest {
 	public void testGetHelp() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/notifications/infos/help");

@@ -139,9 +139,9 @@ abstract class AbstractPlanningUiTest {
 		final var response = page.navigate(PlanningDemoServer.baseUrl() + path);
 		Assertions.assertEquals(200, response.status(), path);
 		assertThat(page.locator(".q-calendar-day")).isVisible();
-		// no raw message key (??key_locale??) in the html rendered by the server (attributes and dialogs not opened yet included) :
+		// no raw message key (??key_locale?? of Thymeleaf, <<fr:KEY>> of Vertigo) in the html rendered by the server (attributes and dialogs not opened yet included) :
 		// every message is found, in the bundles of the components or of the demo
-		final Matcher rawKey = Pattern.compile("\\?\\?[\\w.-]+\\?\\?").matcher(response.text());
+		final Matcher rawKey = Pattern.compile("\\?\\?[\\w.$-]+\\?\\?|(<<|&lt;&lt;)[a-z]{2}:\\w").matcher(response.text());
 		Assertions.assertFalse(rawKey.find(), () -> path + " holds a raw message key : " + rawKey.group());
 	}
 

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:vu="https://vertigo.io/thymeleaf/vertigo-ui"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+	<vu:head-meta/>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title layout:title-pattern="$CONTENT_TITLE - Démo easyforms">Démo easyforms</title>
+	<!--/* easyforms : its components (after the extensions of vertigo-ui they rely on) and the context of the application for its urls */-->
+	<script th:src="@{/vertigo-ui/static/js/vertigo-ui-extensions.js}"></script>
+	<script th:src="@{/vertigo-ui/static/easyforms/js/vertigo-easyforms.js}" th:data-context="@{/}"></script>
+</head>
+<body>
+<vu:page>
+	<q-layout view="hHh lpR fFf">
+		<q-header elevated class="bg-primary text-white">
+			<q-toolbar>
+				<q-toolbar-title>Démo easyforms : demandes de subvention</q-toolbar-title>
+				<nav aria-label="Pages de la démo">
+					<q-btn flat no-caps label="Nouvelle demande" th:href="@{/demande/}" type="a"></q-btn>
+					<q-btn flat no-caps label="Nouveau modèle de formulaire" th:href="@{/modele/}" type="a"></q-btn>
+				</nav>
+			</q-toolbar>
+		</q-header>
+		<q-page-container>
+			<q-page padding>
+				<h1 class="text-h5 q-mt-none" layout:fragment="page-title">Démo easyforms</h1>
+				<th:block layout:fragment="content"></th:block>
+			</q-page>
+		</q-page-container>
+	</q-layout>
+</vu:page>
+</body>
+</html>

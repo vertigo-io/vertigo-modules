@@ -109,17 +109,17 @@ public final class OProcessPlanification implements Entity {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Date d'execution prévue'.
+	 * Récupère la valeur de la propriété 'Date d'exécution prévue'.
 	 * @return Instant expectedTime
 	 */
-	@Field(smartType = "STyOTimestamp", label = "Date d'execution prévue")
+	@Field(smartType = "STyOTimestamp", label = "Date d'exécution prévue")
 	public java.time.Instant getExpectedTime() {
 		return expectedTime;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Date d'execution prévue'.
+	 * Définit la valeur de la propriété 'Date d'exécution prévue'.
 	 * @param expectedTime Instant
 	 */
 	public void setExpectedTime(final java.time.Instant expectedTime) {

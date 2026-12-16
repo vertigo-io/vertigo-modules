@@ -136,7 +136,7 @@ public final class EasyFormsDesignerController extends AbstractVSpringMvcControl
 			final Predicate<EasyFormsFieldTypeDefinition> fieldTypeFilter) {
 		final EasyForm easyForm = efoIdOpt
 				.map(easyFormsRunnerServices::getEasyFormById)
-				.orElseGet(EasyForm::new);
+				.orElseGet(EasyFormsDesignerController::buildNewEasyForm);
 
 		final var fieldTypeUiList = easyFormsDesignerServices.getFieldTypeUiList(fieldTypeFilter);
 		fieldTypeUiList.sort(Comparator.comparing(EasyFormsFieldTypeUi::getLabel));
@@ -167,6 +167,12 @@ public final class EasyFormsDesignerController extends AbstractVSpringMvcControl
 		updateFormContext(viewContext, easyForm, additionalContext);
 		updateValidatorEfoLabels(viewContext, easyForm);
 		setEmptyEditLabelText(viewContext, supportedLang);
+	}
+
+	private static EasyForm buildNewEasyForm() {
+		final var easyForm = new EasyForm();
+		easyForm.setTemplate(new EasyFormsTemplate(List.of()));
+		return easyForm;
 	}
 
 	private static EasyFormsItemUi buildNewItemUi(final ItemType type) {

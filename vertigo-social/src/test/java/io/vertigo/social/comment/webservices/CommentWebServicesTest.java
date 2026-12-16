@@ -23,7 +23,6 @@ import java.util.UUID;
 
 import javax.inject.Inject;
 
-import org.apache.http.HttpStatus;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -48,6 +47,7 @@ import io.vertigo.social.MyNodeConfig;
 import io.vertigo.social.comment.Comment;
 import io.vertigo.social.comment.CommentManager;
 import io.vertigo.social.data.MockIdentities;
+import jakarta.servlet.http.HttpServletResponse;
 import redis.clients.jedis.UnifiedJedis;
 
 public final class CommentWebServicesTest {
@@ -116,7 +116,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.greaterThanOrEqualTo(1))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -132,7 +132,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.body(commentToMap(newComment))
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.post("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -140,7 +140,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.greaterThanOrEqualTo(1))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -157,7 +157,7 @@ public final class CommentWebServicesTest {
 		final String publishedUuid = RestAssured.given().filter(sessionFilter)
 				.body(commentToMap(newComment))
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.post("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId())
@@ -166,7 +166,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("uuid", Matchers.hasItem(publishedUuid))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -182,7 +182,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.body(commentToMap(newComment))
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.post("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -190,7 +190,7 @@ public final class CommentWebServicesTest {
 		final Response response = RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.greaterThanOrEqualTo(1))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -206,7 +206,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.body(commentToMap(editComment))
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.put("/x/comment/api/comments/" + uuid);
@@ -215,7 +215,7 @@ public final class CommentWebServicesTest {
 				.expect()
 				.body("size()", Matchers.greaterThanOrEqualTo(1))
 				.body("get(0).msg", Matchers.equalTo("edited Lorem ipsum edited"))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -232,7 +232,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.body(commentToMap(newComment))
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.post("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept1Uri.getId());
@@ -240,7 +240,7 @@ public final class CommentWebServicesTest {
 		RestAssured.given().filter(sessionFilter)
 				.expect()
 				.body("size()", Matchers.equalTo(0))
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/api/comments?concept=" + CONCEPT_KEY_NAME + "&id=" + keyConcept2Uri.getId());
@@ -250,7 +250,7 @@ public final class CommentWebServicesTest {
 	public void testGetStatus() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/status");
@@ -260,7 +260,7 @@ public final class CommentWebServicesTest {
 	public void testGetStats() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/stats");
@@ -270,7 +270,7 @@ public final class CommentWebServicesTest {
 	public void testGetConfig() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/config");
@@ -280,7 +280,7 @@ public final class CommentWebServicesTest {
 	public void testGetHelp() {
 		RestAssured.given()
 				.expect()
-				.statusCode(HttpStatus.SC_OK)
+				.statusCode(HttpServletResponse.SC_OK)
 				.log().ifError()
 				.when()
 				.get("/x/comment/help");

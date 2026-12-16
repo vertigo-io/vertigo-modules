@@ -19,7 +19,6 @@ package io.vertigo.social.account.webservices;
 
 import javax.inject.Inject;
 
-import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,6 +30,7 @@ import io.vertigo.core.node.AutoCloseableNode;
 import io.vertigo.core.util.InjectorUtil;
 import io.vertigo.social.MyNodeConfig;
 import io.vertigo.social.data.MockIdentities;
+import jakarta.servlet.http.HttpServletResponse;
 import redis.clients.jedis.UnifiedJedis;
 
 /**
@@ -82,37 +82,37 @@ public final class AccountWebServicesTest {
 
 	@Test
 	public void testGetAccountById() {
-		assertStatusCode(HttpStatus.SC_OK, "/x/accounts/api/1");
+		assertStatusCode(HttpServletResponse.SC_OK, "/x/accounts/api/1");
 	}
 
 	@Test
 	public void testGetPhotoByAccountId() {
-		assertStatusCode(HttpStatus.SC_OK, "/x/accounts/api/1/photo");
+		assertStatusCode(HttpServletResponse.SC_OK, "/x/accounts/api/1/photo");
 	}
 
 	@Test
 	public void testGetGroupById() {
-		assertStatusCode(HttpStatus.SC_OK, "/x/accounts/api/groups/100");
+		assertStatusCode(HttpServletResponse.SC_OK, "/x/accounts/api/groups/100");
 	}
 
 	@Test
 	public void testGetStatus() {
-		assertStatusCode(HttpStatus.SC_OK, "/x/accounts/infos/status");
+		assertStatusCode(HttpServletResponse.SC_OK, "/x/accounts/infos/status");
 	}
 
 	@Test
 	public void testGetStats() {
-		assertStatusCode(HttpStatus.SC_OK, "/x/accounts/infos/stats");
+		assertStatusCode(HttpServletResponse.SC_OK, "/x/accounts/infos/stats");
 	}
 
 	@Test
 	public void testGetConfig() {
-		assertStatusCode(HttpStatus.SC_OK, "/x/accounts/infos/config");
+		assertStatusCode(HttpServletResponse.SC_OK, "/x/accounts/infos/config");
 	}
 
 	@Test
 	public void testGetHelp() {
-		assertStatusCode(HttpStatus.SC_OK, "/x/accounts/infos/help");
+		assertStatusCode(HttpServletResponse.SC_OK, "/x/accounts/infos/help");
 	}
 
 }

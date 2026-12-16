@@ -367,7 +367,7 @@ public final class DbProcessExecutorPlugin implements ProcessExecutorPlugin, Act
 				ThreadContext.put("module", "orchestra"); // reset previous module (cleaned outside this method)
 				Assertion.check()
 						.isNotNull(resultWorkspace)
-						.isNotNull(resultWorkspace.getValue("status"), "Le status est obligatoire dans le résultat");
+						.isNotNull(resultWorkspace.getValue("status"), "Le statut est obligatoire dans le résultat");
 				// if pending we delegated the treatment to a third party so we are not sure that we are successful
 				if (!resultWorkspace.isPending()) {
 					// we call the posttreament
@@ -402,7 +402,7 @@ public final class DbProcessExecutorPlugin implements ProcessExecutorPlugin, Act
 		} else {
 			Assertion.check()
 					.isNotNull(workspaceOut)
-					.isNotNull(workspaceOut.getValue("status"), "Le status est obligatoire dans le résultat");
+					.isNotNull(workspaceOut.getValue("status"), "Le statut est obligatoire dans le résultat");
 			//---
 			if (workspaceOut.isSuccess()) {
 				endActivityExecution(activityExecution, ExecutionState.DONE);

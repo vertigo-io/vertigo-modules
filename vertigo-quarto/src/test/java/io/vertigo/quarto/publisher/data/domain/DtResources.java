@@ -41,7 +41,7 @@ public enum DtResources implements LocaleMessageKey {
 	/** ENQUETE.
 	/***********************************************************
 	/**
-	 * Terminée?.
+	 * Terminée ?.
 	 */
 	FLD_ENQUETE$ENQUETE_TERMINEE,
 	/**
@@ -65,7 +65,7 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	FLD_ENQUETEUR$NOM,
 	/**
-	 * Prenom.
+	 * Prénom.
 	 */
 	FLD_ENQUETEUR$PRENOM,
 
@@ -81,11 +81,11 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	FLD_MIS_EN_CAUSE$NOM,
 	/**
-	 * Prenom.
+	 * Prénom.
 	 */
 	FLD_MIS_EN_CAUSE$PRENOM,
 	/**
-	 * Addresses connues.
+	 * Adresses connues.
 	 */
 	FLD_MIS_EN_CAUSE$ADRESSES_CONNUES,
 
@@ -105,7 +105,7 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	FLD_PUBLISHER_MOCK$PRENOM,
 	/**
-	 * Adresse (multi ligne).
+	 * Adresse (multiligne).
 	 */
 	FLD_PUBLISHER_MOCK$ADDRESS,
 	/**
@@ -113,19 +113,19 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	FLD_PUBLISHER_MOCK$COMMENTAIRE,
 	/**
-	 * booleen 1.
+	 * booléen 1.
 	 */
 	FLD_PUBLISHER_MOCK$BOOLEAN_1,
 	/**
-	 * booleen 2.
+	 * booléen 2.
 	 */
 	FLD_PUBLISHER_MOCK$BOOLEAN_2,
 	/**
-	 * booleen 3.
+	 * booléen 3.
 	 */
 	FLD_PUBLISHER_MOCK$BOOLEAN_3,
 	/**
-	 * Test champs inutilisé.
+	 * Test de champ inutilisé.
 	 */
 	FLD_PUBLISHER_MOCK$TEST_DUMMY,
 	/**

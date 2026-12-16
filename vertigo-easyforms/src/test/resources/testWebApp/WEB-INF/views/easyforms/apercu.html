@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:vu="https://vertigo.io/thymeleaf/vertigo-ui"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{templates/demoLayout}">
+<head>
+	<title>Aperçu du formulaire</title>
+</head>
+<body>
+	<h1 class="text-h5 q-mt-none" layout:fragment="page-title">Aperçu du formulaire</h1>
+	<th:block layout:fragment="content">
+		<vu:form>
+			<vu:block title="Formulaire">
+				<vu:easy-forms object="demande" field="formulaire" template="${model.modeleFormulaire}"/>
+			</vu:block>
+			<div class="row q-gutter-md q-mt-md">
+				<vu:button-submit th:if="${!model.modeReadOnly}" icon="check" label="Vérifier" action="@{/apercu/_check}" color="primary"/>
+			</div>
+		</vu:form>
+	</th:block>
+</body>
+</html>
