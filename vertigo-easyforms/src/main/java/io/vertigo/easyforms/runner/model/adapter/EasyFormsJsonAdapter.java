@@ -56,7 +56,7 @@ public class EasyFormsJsonAdapter<C> implements BasicTypeAdapter<C, String> {
 	/**
 	 * @param fileInfoURIAdapter how a file reference is written and read : its stored reference for the stored data, its protected reference for the data exchanged with the browser
 	 */
-	protected EasyFormsJsonAdapter(final BasicTypeAdapter<FileInfoURI, String> fileInfoURIAdapter) {
+	EasyFormsJsonAdapter(final BasicTypeAdapter<FileInfoURI, String> fileInfoURIAdapter) {
 		this.fileInfoURIAdapter = fileInfoURIAdapter;
 		gson = CoreJsonAdapters.addCoreGsonConfig(new GsonBuilder(), false)
 				.setObjectToNumberStrategy(ToNumberPolicy.LONG_OR_DOUBLE) // later, integer formatter don't support conversion to double
