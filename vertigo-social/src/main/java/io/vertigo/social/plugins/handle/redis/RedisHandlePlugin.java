@@ -135,7 +135,7 @@ public class RedisHandlePlugin implements HandlePlugin {
 	}
 
 	private static Handle fromMap(final Map<String, String> data) {
-		return new Handle(UID.of(data.get("urn")), data.get("code"));
+		return new Handle(UID.fromURN(data.get("urn")), data.get("code"));
 
 	}
 
