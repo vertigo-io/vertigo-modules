@@ -8,7 +8,7 @@ Running 5.0.0
 more to come :)
 
 
-Running 4.6.0-SNAPSHOT - 2027-XX-XX
+Release 4.6.0 - 2026/12/18
 ----------------------
 [Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-450-to-460)
 
@@ -30,8 +30,6 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
   - orchestra-ui : vue-router 4.6.5 -> 5.7.1
   - dashboard (libraries loaded by its pages from public CDNs) : jQuery 3.2.1 -> 3.8.0, Bootstrap 4.0.0-beta -> 4.6.2, popper.js 1.11.0 -> 1.16.1, DataTables 1.10.16 -> 1.13.11, Chart.js 2.7.0 -> 2.9.4, d3-color 1.0.3 -> 1.4.1, d3-interpolate 1.1.5 -> 1.4.0
   - generated mermaid pages (easyforms, planning) : bulma 0.9.1 -> 0.9.4, d3 6.2.0 -> 6.7.0, mermaid 10 -> 11.17.2, vue 2 -> 3.5.47
-
-more to come :)
 
 
 Release 4.5.0 - 2026/11/24
